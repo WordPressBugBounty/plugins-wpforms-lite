@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WPForms Lite 2.0.5.2\n"
+"Project-Id-Version: WPForms Lite 2.0.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpforms-lite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T08:18:54+00:00\n"
+"POT-Creation-Date: 2026-12-02T17:09:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: wpforms-lite\n"
@@ -7239,7 +7239,7 @@ msgstr ""
 #: src/Admin/Builder/Ajax/PanelLoader.php:64
 #: src/Admin/Education/Core.php:105
 #: src/Admin/Forms/Ajax/Columns.php:64
-#: src/Integrations/Abilities/Abilities.php:635
+#: src/Integrations/Abilities/Abilities.php:646
 #: src/Integrations/ConstantContact/V3/Auth.php:78
 #: src/Integrations/ConstantContact/V3/Migration/Migration.php:268
 #: src/Providers/Provider/Settings/FormBuilder.php:320
@@ -9576,7 +9576,7 @@ msgstr ""
 
 #: src/Admin/Forms/UserTemplates.php:333
 #: src/Admin/Traits/FormTemplates.php:499
-#: src/Integrations/Abilities/Abilities.php:780
+#: src/Integrations/Abilities/Abilities.php:791
 msgid "Create Form"
 msgstr ""
 
@@ -14284,7 +14284,7 @@ msgid "You do not have permission to view this form."
 msgstr ""
 
 #: src/Integrations/Abilities/Abilities.php:372
-#: src/Integrations/Abilities/Abilities.php:680
+#: src/Integrations/Abilities/Abilities.php:691
 msgid "Invalid form ID."
 msgstr ""
 
@@ -14301,56 +14301,62 @@ msgstr ""
 msgid "Form handler not available."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:602
-msgid "Form write abilities are disabled."
+#. translators: %1$s - name of the setting, %2$s - URL of the WPForms → Tools → AI MCP admin page.
+#: src/Integrations/Abilities/Abilities.php:607
+msgid "Form write abilities are disabled. To enable them, go to WPForms → Tools → AI MCP and turn on \"%1$s\": %2$s"
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:736
+#: src/Integrations/Abilities/Abilities.php:608
+#: templates/admin/tools/ai-mcp.php:167
+msgid "Enable MCP Write Access"
+msgstr ""
+
+#: src/Integrations/Abilities/Abilities.php:747
 msgid "Describe Editing Schema"
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:737
+#: src/Integrations/Abilities/Abilities.php:748
 msgid "Describe which field types, field properties and form settings can be created or edited."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:781
+#: src/Integrations/Abilities/Abilities.php:792
 msgid "Create a new WPForms form with an optional set of fields and settings."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:790
+#: src/Integrations/Abilities/Abilities.php:801
 #: src/Integrations/Abilities/SettingsRegistry.php:24
 msgid "The form title."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:794
+#: src/Integrations/Abilities/Abilities.php:805
 msgid "Optional initial fields."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:799
+#: src/Integrations/Abilities/Abilities.php:810
 msgid "Optional initial settings."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:830
+#: src/Integrations/Abilities/Abilities.php:841
 msgid "Update Form Settings"
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:831
+#: src/Integrations/Abilities/Abilities.php:842
 msgid "Update safe form settings (title, description, submit button text)."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:877
+#: src/Integrations/Abilities/Abilities.php:888
 msgid "Add Field"
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:878
+#: src/Integrations/Abilities/Abilities.php:889
 msgid "Add a new field to a form. Call describe-editing-schema for supported types and properties."
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:929
+#: src/Integrations/Abilities/Abilities.php:940
 msgid "Update Field"
 msgstr ""
 
-#: src/Integrations/Abilities/Abilities.php:930
+#: src/Integrations/Abilities/Abilities.php:941
 msgid "Update properties of an existing field. Call describe-editing-schema for supported properties."
 msgstr ""
 
@@ -14379,6 +14385,11 @@ msgstr ""
 
 #: src/Integrations/Abilities/FormMutator.php:627
 msgid "Could not save the form."
+msgstr ""
+
+#. translators: %1$s - REST route that lists the abilities, %2$s - REST route that runs an ability.
+#: src/Integrations/Abilities/RestRouteHint.php:141
+msgid "No WPForms REST route matches this request. WPForms data is served through the Abilities API: list the available abilities with %1$s, then run one at %2$s."
 msgstr ""
 
 #: src/Integrations/Abilities/SettingsRegistry.php:28
@@ -15074,7 +15085,7 @@ msgstr ""
 msgid "Your form must be saved before you can go to WPVibe. Save and continue?"
 msgstr ""
 
-#: src/Integrations/AiMcp/AiMcp.php:293
+#: src/Integrations/AiMcp/AiMcp.php:310
 msgid "You do not have permission to change this setting."
 msgstr ""
 
@@ -19605,10 +19616,6 @@ msgstr ""
 
 #: templates/admin/tools/ai-mcp.php:151
 msgid "Set Up WPVibe"
-msgstr ""
-
-#: templates/admin/tools/ai-mcp.php:167
-msgid "Enable MCP Write Access"
 msgstr ""
 
 #: templates/admin/tools/ai-mcp.php:172

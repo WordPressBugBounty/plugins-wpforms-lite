@@ -61,6 +61,7 @@ class Loader {
 			'Square\Square',
 			'MotoPress\MotoPress',
 			'Abilities\Abilities',
+			'Abilities\RestRouteHint',
 			'AiMcp\AiMcp',
 			'PayPalCommerce\PayPalCommerce',
 		];

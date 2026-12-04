@@ -1,4 +1,8 @@
 == Changelog ==
+= 2.0.5.3 =
+- Added: Requests to unknown WPForms REST API routes now return an error message that points to the Abilities API and its list of available abilities.
+- Changed: Form write abilities in the Abilities API are now enabled by default and can be turned off under WPForms > Tools > AI MCP.
+
 = 2.0.5.2 =
 - Changed: Updated DOMPurify library to 3.5.0.
 - Fixed: The Elementor editor never finished loading and theme demo imports failed on sites with no published forms.

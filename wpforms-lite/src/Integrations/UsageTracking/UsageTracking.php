@@ -402,10 +402,11 @@ class UsageTracking implements IntegrationInterface {
 	}
 
 	/**
-	 * Get all settings, except those with sensitive data.
+	 * Get the settings that are reported.
 	 *
 	 * @since 1.6.1
 	 * @since 1.9.3 Added $forms parameter.
+	 * @since 2.0.5.3 Only the settings listed in SettingsList are sent.
 	 *
 	 * @param array $forms List of forms.
 	 *
@@ -413,67 +414,7 @@ class UsageTracking implements IntegrationInterface {
 	 */
 	private function get_settings( array $forms ): array {
 
-		// Remove keys with exact names that we don't need.
-		$settings = array_diff_key(
-			get_option( 'wpforms_settings', [] ),
-			array_flip(
-				[
-					'stripe-test-secret-key',
-					'stripe-test-publishable-key',
-					'stripe-live-secret-key',
-					'stripe-live-publishable-key',
-					'stripe-webhooks-secret-test',
-					'stripe-webhooks-secret-live',
-					'stripe-webhooks-id-test',
-					'stripe-webhooks-id-live',
-					'square-webhooks-id-sandbox',
-					'square-webhooks-id-live',
-					'square-webhooks-secret-sandbox',
-					'square-webhooks-secret-live',
-					'authorize_net-test-api-login-id',
-					'authorize_net-test-transaction-key',
-					'authorize_net-live-api-login-id',
-					'authorize_net-live-transaction-key',
-					'mercado_pago-test-access-token',
-					'mercado_pago-test-public-key',
-					'mercado_pago-live-access-token',
-					'mercado_pago-live-public-key',
-					'paystack-test-secret-key',
-					'paystack-test-public-key',
-					'paystack-live-secret-key',
-					'paystack-live-public-key',
-					'square-location-id-sandbox',
-					'square-location-id-production',
-					'geolocation-google-places-api-key',
-					'geolocation-algolia-places-application-id',
-					'geolocation-algolia-places-search-only-api-key',
-					'geolocation-mapbox-search-access-token',
-					'recaptcha-site-key',
-					'recaptcha-secret-key',
-					'recaptcha-fail-msg',
-					'hcaptcha-site-key',
-					'hcaptcha-secret-key',
-					'hcaptcha-fail-msg',
-					'turnstile-site-key',
-					'turnstile-secret-key',
-					'turnstile-fail-msg',
-					'pdf-ninja-api_key',
-					'email-summaries-recipients',
-					'email-summaries-from-email',
-				]
-			)
-		);
-
-		$data = [];
-
-		// Remove keys with a vague names that we don't need.
-		foreach ( $settings as $key => $value ) {
-			if ( strpos( $key, 'validation-' ) !== false ) {
-				continue;
-			}
-
-			$data[ $key ] = $value;
-		}
+		$data = ( new SettingsList() )->get_allowed( get_option( 'wpforms_settings', [] ) );
 
 		$lite_connect_data = get_option( Integration::get_option_name() );
 

@@ -3,7 +3,7 @@
         'name' => 'awesomemotive/wpforms',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '1b57b6efd345b2eaa2ef1bd3219f957f7ff825bd',
+        'reference' => '28dd4a75ec6e83551c2f6ab4372e5fdead6d1593',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -49,7 +49,7 @@
         'awesomemotive/wpforms' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '1b57b6efd345b2eaa2ef1bd3219f957f7ff825bd',
+            'reference' => '28dd4a75ec6e83551c2f6ab4372e5fdead6d1593',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
