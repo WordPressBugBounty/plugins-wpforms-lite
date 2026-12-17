@@ -284,6 +284,7 @@ class FormEditor extends Base {
 
 		foreach ( (array) $response['changes']['fieldsToUpdate'] as $field_data ) {
 			$field_data = $this->get_sanitized_field_data( (array) $field_data );
+			$field_data = $this->get_formatted_payment_amounts( $field_data );
 
 			$fields_to_update[] = $this->get_reindexed_list_properties( $field_data );
 		}
@@ -435,6 +436,46 @@ class FormEditor extends Base {
 			}
 
 			$field_data[ $property ] = array_values( $field_data[ $property ] );
+		}
+
+		return $field_data;
+	}
+
+	/**
+	 * Get the field data with payment amounts in the site currency display format.
+	 *
+	 * The AI middleware returns new amounts dot-decimal (`40.00`), while the builder
+	 * money inputs re-parse their value in the site currency format, so a comma-decimal
+	 * currency reads the dot as a thousands separator. Amounts the AI echoes back are
+	 * already in the display format and round-trip unchanged.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field_data Sanitized field data from the AI response.
+	 *
+	 * @return array Field data with formatted payment amounts.
+	 */
+	private function get_formatted_payment_amounts( array $field_data ): array {
+
+		if ( ! isset( $field_data['type'] ) || ! in_array( $field_data['type'], wpforms_payment_fields(), true ) ) {
+			return $field_data;
+		}
+
+		$format_amount = static function ( $amount ): string {
+			return wpforms_format_amount( wpforms_sanitize_amount( (string) $amount ) );
+		};
+
+		// A blank amount stays blank: sanitizing it would turn it into a zero price.
+		if ( isset( $field_data['price'] ) && $field_data['price'] !== '' ) {
+			$field_data['price'] = $format_amount( $field_data['price'] );
+		}
+
+		foreach ( (array) ( $field_data['choices'] ?? [] ) as $key => $choice ) {
+			if ( ! is_array( $choice ) || ! isset( $choice['value'] ) || $choice['value'] === '' ) {
+				continue;
+			}
+
+			$field_data['choices'][ $key ]['value'] = $format_amount( $choice['value'] );
 		}
 
 		return $field_data;

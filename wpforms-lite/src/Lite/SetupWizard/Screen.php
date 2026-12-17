@@ -5,6 +5,7 @@ namespace WPForms\Lite\SetupWizard;
 use WPForms\SetupWizard\Bridge;
 use WPForms\SetupWizard\Screen as BaseScreen;
 use WPForms\SetupWizard\SetupWizard;
+use WP_Error;
 
 /**
  * Setup Wizard launch screen (Lite).
@@ -30,6 +31,15 @@ class Screen extends BaseScreen {
 	 * @var string
 	 */
 	private const NONCE_ACTION = 'wpforms_setup_wizard_screen';
+
+	/**
+	 * Hosted wizard refusal for a site URL it cannot reach from the internet.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @var string
+	 */
+	private const ERROR_BLOCKED_HOST = 'api.start_session.blocked_host';
 
 	/**
 	 * Register hooks.
@@ -109,7 +119,7 @@ class Screen extends BaseScreen {
 		if ( is_wp_error( $handoff ) ) {
 			$this->log_session_failure( $handoff );
 
-			wp_send_json_error( [ 'message' => __( 'The Setup Wizard is temporarily unavailable. Please try again in a few minutes.', 'wpforms-lite' ) ], 503 );
+			wp_send_json_error( [ 'message' => $this->get_session_failure_message( $handoff ) ], 503 );
 		}
 
 		$is_consent_given = (bool) absint( $_POST['consent'] ?? 0 );
@@ -135,6 +145,25 @@ class Screen extends BaseScreen {
 				'handoff' => $handoff,
 			]
 		);
+	}
+
+	/**
+	 * Get the banner message for a hosted wizard session that failed to start.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param WP_Error $error Session start failure.
+	 *
+	 * @return string
+	 */
+	private function get_session_failure_message( WP_Error $error ): string {
+
+		// Retrying never helps a local site, so the generic "try again" message would mislead.
+		if ( $error->get_error_code() === self::ERROR_BLOCKED_HOST ) {
+			return __( 'The Setup Wizard can\'t reach your site from the internet, so it can\'t run on a local or private site.', 'wpforms-lite' );
+		}
+
+		return __( 'The Setup Wizard is temporarily unavailable. Please try again in a few minutes.', 'wpforms-lite' );
 	}
 
 	/**

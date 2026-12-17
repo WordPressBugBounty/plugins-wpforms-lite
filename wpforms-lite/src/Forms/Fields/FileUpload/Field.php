@@ -145,43 +145,62 @@ class Field extends WPForms_Field {
 			]
 		);
 
-		// Max file size.
+		// Min and max file size.
 		$lbl = $this->field_element(
 			'label',
 			$field,
 			[
-				'slug'    => 'max_size',
-				'value'   => esc_html__( 'Max File Size', 'wpforms-lite' ),
+				'slug'    => 'min_size',
+				'value'   => esc_html__( 'File Size', 'wpforms-lite' ),
 				'tooltip' => sprintf( /* translators: %s - max upload size. */
-					esc_html__( 'Enter the max size of each file, in megabytes, to allow. If left blank, the value defaults to the maximum size the server allows which is %s.', 'wpforms-lite' ),
+					esc_html__( 'Enter the minimum and maximum size of each file, in megabytes. Leave Min blank for no minimum. If Max is left blank, the value defaults to the maximum size the server allows which is %s.', 'wpforms-lite' ),
 					wpforms_max_upload()
 				),
 			],
 			false
 		);
-		$fld = $this->field_element(
+
+		$min_fld = $this->field_element(
+			'text',
+			$field,
+			[
+				'slug'  => 'min_size',
+				'type'  => 'number',
+				'class' => 'wpforms-file-upload-size-limit',
+				'attrs' => $this->get_file_size_attrs( $field['min_size'] ?? '' ),
+				'value' => ! empty( $field['min_size'] ) && is_numeric( $field['min_size'] ) ? abs( (float) $field['min_size'] ) : '',
+			],
+			false
+		);
+
+		$max_fld = $this->field_element(
 			'text',
 			$field,
 			[
 				'slug'  => 'max_size',
 				'type'  => 'number',
-				'attrs' => [
-					'min'     => 1,
-					'max'     => 512,
-					'step'    => 1,
-					'pattern' => '[0-9]',
-				],
+				'class' => 'wpforms-file-upload-size-limit',
+				'attrs' => $this->get_file_size_attrs( $field['max_size'] ?? '' ),
 				'value' => ! empty( $field['max_size'] ) ? abs( $field['max_size'] ) : '',
 			],
 			false
 		);
 
+		$columns  = '<div class="wpforms-field-options-columns-2 wpforms-field-options-columns">';
+		$columns .= '<div class="wpforms-field-options-column">' . $min_fld;
+		$columns .= sprintf( '<label for="wpforms-field-option-%d-min_size" class="sub-label">%s</label>', (int) $field['id'], esc_html__( 'Min (MB)', 'wpforms-lite' ) );
+		$columns .= '</div>';
+		$columns .= '<div class="wpforms-field-options-column">' . $max_fld;
+		$columns .= sprintf( '<label for="wpforms-field-option-%d-max_size" class="sub-label">%s</label>', (int) $field['id'], esc_html__( 'Max (MB)', 'wpforms-lite' ) );
+		$columns .= '</div>';
+		$columns .= '</div>';
+
 		$this->field_element(
 			'row',
 			$field,
 			[
-				'slug'    => 'max_size',
-				'content' => $lbl . $fld,
+				'slug'    => 'file_size',
+				'content' => $lbl . $columns,
 			]
 		);
 
@@ -250,6 +269,7 @@ class Field extends WPForms_Field {
 		$this->field_option_dimensions_row( $field, 'exact', esc_html__( 'Exact Dimensions', 'wpforms-lite' ) );
 		$this->field_option_dimensions_row( $field, 'min', esc_html__( 'Min Dimensions', 'wpforms-lite' ) );
 		$this->field_option_dimensions_row( $field, 'max', esc_html__( 'Max Dimensions', 'wpforms-lite' ) );
+		$this->field_option_resize_larger_images( $field );
 		$this->field_option_camera_dimensions_notice( $field );
 
 		// Required toggle.
@@ -343,6 +363,31 @@ class Field extends WPForms_Field {
 				'markup' => 'close',
 			]
 		);
+	}
+
+	/**
+	 * Get the attributes of a file size input.
+	 *
+	 * The arrows step by whole megabytes, or by the precision of a saved fraction.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param mixed $size Saved size in megabytes.
+	 *
+	 * @return array
+	 */
+	private function get_file_size_attrs( $size ): array {
+
+		$fraction = is_numeric( $size ) ? strrchr( (string) abs( (float) $size ), '.' ) : false;
+		$decimals = $fraction === false ? 0 : min( strlen( $fraction ) - 1, 2 );
+		$step     = 1 / 10 ** $decimals;
+
+		// The minimum equals the step, so the arrows land on its multiples.
+		return [
+			'min'  => $step,
+			'max'  => 512,
+			'step' => $step,
+		];
 	}
 
 	/**
@@ -451,6 +496,58 @@ class Field extends WPForms_Field {
 				],
 			],
 			false
+		);
+	}
+
+	/**
+	 * Render the Resize Larger Images toggle, shown locked off while an Exact dimension is set.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field data and settings.
+	 */
+	private function field_option_resize_larger_images( array $field ): void {
+
+		$label     = esc_html__( 'Resize Larger Images', 'wpforms-lite' );
+		$tooltip   = esc_html__( 'Accept images larger than Max Dimensions and scale them down to fit, keeping their proportions, instead of rejecting them.', 'wpforms-lite' );
+		$is_locked = $this->is_dimensions_row_locked( $field, 'max' );
+
+		$toggle = $this->field_element(
+			'toggle',
+			$field,
+			[
+				'slug'          => 'resize_larger_images',
+				'value'         => ! empty( $field['resize_larger_images'] ) ? 1 : '',
+				'desc'          => $label,
+				'tooltip'       => $tooltip,
+				'class'         => 'wpforms-file-upload-resize-larger-images',
+				'control-class' => $is_locked ? 'wpforms-hidden' : '',
+			],
+			false
+		);
+
+		// The real toggle stays in the form, hidden, so a save keeps its value. This disabled, unchecked copy posts nothing.
+		$locked_toggle = wpforms_panel_field_toggle_control(
+			[
+				'tooltip'       => $tooltip,
+				'control-class' => 'wpforms-toggle-control-disabled wpforms-file-upload-resize-larger-images-locked' . ( $is_locked ? '' : ' wpforms-hidden' ),
+				'disabled'      => true,
+			],
+			sprintf( 'wpforms-field-option-%d-resize_larger_images_locked', (int) $field['id'] ),
+			'',
+			$label,
+			'',
+			''
+		);
+
+		$this->field_element(
+			'row',
+			$field,
+			[
+				'slug'    => 'resize_larger_images',
+				'class'   => empty( $field['restrict_dimensions'] ) ? 'wpforms-hidden' : '',
+				'content' => $toggle . $locked_toggle,
+			]
 		);
 	}
 
@@ -730,7 +827,35 @@ class Field extends WPForms_Field {
 			$limits = array_intersect_key( $limits, array_flip( [ 'exact_width', 'exact_height' ] ) );
 		}
 
+		// Images over Max are resized instead of rejected, in the browser and on the server alike.
+		if ( $this->get_image_resize_limits( $field ) ) {
+			unset( $limits['max_width'], $limits['max_height'] );
+		}
+
 		return $limits;
+	}
+
+	/**
+	 * Get the size that larger images are scaled down to fit inside.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field data.
+	 *
+	 * @return array Max width and height in pixels, 0 for no limit on a side. Empty when nothing is resized.
+	 */
+	protected function get_image_resize_limits( array $field ): array {
+
+		if ( empty( $field['restrict_dimensions'] ) || empty( $field['resize_larger_images'] ) || $this->is_dimensions_row_locked( $field, 'max' ) ) {
+			return [];
+		}
+
+		$limits = [
+			'max_width'  => $this->get_dimension_option( $field, 'max_width' ),
+			'max_height' => $this->get_dimension_option( $field, 'max_height' ),
+		];
+
+		return array_filter( $limits ) ? $limits : [];
 	}
 
 	/**

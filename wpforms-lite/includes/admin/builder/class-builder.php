@@ -1203,6 +1203,7 @@ class WPForms_Builder {
 			'FieldChoice'                       => "field-choices$min.js",
 			'FieldsPanel'                       => "fields-panel$min.js",
 			'NumberSliderField'                 => "number-slider-field$min.js",
+			'DateTimeField'                     => "date-time-field$min.js",
 			'PageBreakField'                    => "page-break-field$min.js",
 			'EntryPreview'                      => "entry-preview$min.js",
 			'LegacyLayout'                      => "legacy-layout$min.js",

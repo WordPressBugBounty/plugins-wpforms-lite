@@ -23,9 +23,11 @@ class SmartTags {
 	 * delimiters are made inert. Addons extend the list through `get_markup_contexts()`.
 	 *
 	 * The User Registration message replaces the form inside the same block output, so it needs
-	 * the same treatment as the form description.
+	 * the same treatment as the form description. The form foot hidden inputs are printed into
+	 * the same output too, so their page values need it as well.
 	 *
 	 * @since 2.0.2.1
+	 * @since 2.0.6 Added the form foot hidden inputs context.
 	 *
 	 * @var string[]
 	 */
@@ -34,6 +36,7 @@ class SmartTags {
 		'form-description',
 		'confirmation',
 		'user-registration-frontend-message',
+		'frontend-foot-hidden-input',
 	];
 
 	/**

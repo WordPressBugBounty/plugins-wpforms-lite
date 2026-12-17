@@ -83,13 +83,15 @@ class PrivacyPolicy {
 	private function get_content(): string {
 
 		$paragraphs = [
-			esc_html__( 'This website uses AI features provided by WPForms. When a site administrator uses one of them (AI Forms, AI Choices, AI Form Editor or AI Chat), the text of their prompt and the configuration of the form being edited, which can include notification recipient email addresses, are sent to the WPForms AI service at wpformsapi.com, operated by Awesome Motive, Inc., and processed by OpenAI. Form entries submitted by visitors are never transmitted.', 'wpforms-lite' ),
+			esc_html__( 'This website uses AI features provided by WPForms. When a site administrator uses one of them (AI Forms, AI Choices, AI Form Editor or AI Chat), the text of their prompt and the configuration of the form being edited, which can include notification recipient email addresses, are sent to the WPForms AI service at wpformsapi.com, operated by Awesome Motive, Inc., and processed by OpenAI. These features never send the entries visitors submit.', 'wpforms-lite' ),
 			sprintf(
 				/* translators: %1$d - number of days within which identifiers are removed from stored prompts and AI responses, %2$d - number of days after which a stored record no longer carries the domain used for the request. */
 				esc_html__( 'Prompts and AI responses are stored on infrastructure hosted by Cloudflare and PlanetScale, and error diagnostics are sent to Sentry. All processing takes place in the United States. Within %1$d days of a request, email addresses, phone numbers, web addresses, IP addresses and payment or bank account numbers are removed from the stored prompt and response, and after %2$d days the stored record no longer carries the domain used for the request.', 'wpforms-lite' ),
 				self::REDACTION_DELAY_DAYS,
 				self::RETENTION_DAYS
 			),
+			esc_html__( 'On forms with Chat Mode enabled, each answer a visitor types is sent, together with the current question and the last few messages of the conversation, to the WPForms AI service at wpformsapi.com, hosted in the United States and operated by Awesome Motive, Inc., and processed by OpenAI or Cloudflare Workers AI. The WPForms AI service does not store the answers or the conversation, only the form and field identifiers and the AI credits used, and its error diagnostics leave the answers out. OpenAI may keep the data for up to 30 days to monitor abuse and does not use it to train its models; Cloudflare Workers AI does not keep it.', 'wpforms-lite' ),
+			esc_html__( 'A record of the conversation, including the answers the visitor typed, is stored with the form entry on this website and is deleted together with it. While the visitor is still answering, the conversation is also held temporarily on this website, and it is removed within a day if the form is not submitted. When voice input is enabled, the visitor\'s browser may send their speech to its vendor\'s speech recognition service.', 'wpforms-lite' ),
 		];
 
 		// Lite authenticates the AI service through Lite Connect; Pro uses the license key.

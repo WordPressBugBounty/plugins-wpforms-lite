@@ -128,7 +128,7 @@ class Process extends Base {
 		}
 
 		// Check and display an error if exists.
-		$this->display_errors();
+		$this->display_errors( true );
 	}
 
 	/**
@@ -1068,8 +1068,11 @@ class Process extends Base {
 	 * Display form errors.
 	 *
 	 * @since 1.10.0
+	 * @since 2.0.6 Added the `$is_payment_failure` parameter.
+	 *
+	 * @param bool $is_payment_failure Whether the payment itself failed, not a check before it.
 	 */
-	private function display_errors(): void {
+	private function display_errors( bool $is_payment_failure = false ): void {
 
 		if ( ! $this->errors || ! is_array( $this->errors ) ) {
 			return;
@@ -1081,7 +1084,14 @@ class Process extends Base {
 			return;
 		}
 
-		wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = implode( '<br>', $this->errors );
+		// A check that stops the payment before it is taken, such as the amount, is fixed outside the payment field.
+		if ( ! $is_payment_failure ) {
+			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = implode( '<br>', $this->errors );
+
+			return;
+		}
+
+		wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, implode( '<br>', $this->errors ), (int) ( $this->field['id'] ?? 0 ) );
 	}
 
 	/**
@@ -1145,7 +1155,7 @@ class Process extends Base {
 
 		// Prevent form submission and throw an error.
 		if ( $amount_corrupted ) {
-			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Irregular activity detected. Your submission has been declined.', 'wpforms-lite' );
+			wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, esc_html__( 'Irregular activity detected. Your submission has been declined.', 'wpforms-lite' ), (int) ( $this->field['id'] ?? 0 ) );
 
 			return true;
 		}

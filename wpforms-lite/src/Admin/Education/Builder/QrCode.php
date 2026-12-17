@@ -5,6 +5,7 @@ namespace WPForms\Admin\Education\Builder;
 use WPForms_Builder_Panel_Settings;
 use WPForms\Admin\Builder\Settings\QrCode as QrCodeSettings;
 use WPForms\Admin\Education\EducationInterface;
+use WPForms\Integrations\UsageTracking\UsageTracking;
 
 /**
  * QR Code Logo Education feature for every plan below Pro.
@@ -71,6 +72,13 @@ class QrCode implements EducationInterface {
 
 		if ( ! in_array( $event, QrCodeSettings::LOGO_UPSELL_EVENTS, true ) ) {
 			wp_send_json_error();
+		}
+
+		$usage_tracking = wpforms()->obj( 'UsageTracking\UsageTracking' );
+
+		// The counter only feeds the usage tracking payload, so nothing is stored while tracking is off.
+		if ( ! $usage_tracking instanceof UsageTracking || ! $usage_tracking->allow_load() || ! $usage_tracking->is_enabled() ) {
+			wp_send_json_success();
 		}
 
 		$events           = QrCodeSettings::get_logo_upsell_events();

@@ -88,7 +88,7 @@ class SubmissionEvents implements IntegrationInterface {
 	 *
 	 * @since 2.0.2.1
 	 */
-	private const RECEIVED_STATUSES = [ 'completed', 'processed' ];
+	public const RECEIVED_STATUSES = [ 'completed', 'processed' ];
 
 	/**
 	 * Gateway slug to the sheet's provider enum. Both PayPal gateways are one provider.

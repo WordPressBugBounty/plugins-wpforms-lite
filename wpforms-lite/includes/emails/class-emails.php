@@ -1,6 +1,7 @@
 <?php
 
 use WPForms\Emails\AllFieldsTag;
+use WPForms\Emails\NotificationFailureLogger;
 use WPForms\Helpers\Templates;
 use WPForms\Tasks\Actions\EntryEmailsTask;
 
@@ -529,21 +530,28 @@ class WPForms_WP_Emails {
 			'entry'
 		);
 
+		$failure_context = NotificationFailureLogger::get_context( (array) $this->form_data, $this->entry_id, $this->notification_id );
+
 		if (
 			$send_same_process ||
 			! empty( $this->form_data['settings']['disable_entries'] )
 		) {
 			// Let's do this NOW.
-			$result = wp_mail(
-				$data['to'],
-				$this->get_prepared_subject( $data['subject'] ),
-				$this->build_email( $data['message'] ),
-				$data['headers'],
-				$data['attachments']
+			$result = ( new NotificationFailureLogger( $failure_context ) )->send(
+				function () use ( $data ) {
+					return wp_mail(
+						$data['to'],
+						$this->get_prepared_subject( $data['subject'] ),
+						$this->build_email( $data['message'] ),
+						$data['headers'],
+						$data['attachments']
+					);
+				}
 			);
 		} else {
 			// Schedule the email.
 			$result = (bool) ( new EntryEmailsTask() )
+				->notification_context( $failure_context )
 				->params(
 					$data['to'],
 					$this->get_prepared_subject( $data['subject'] ),

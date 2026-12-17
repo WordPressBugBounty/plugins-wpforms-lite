@@ -303,14 +303,14 @@ class Process {
 
 		// Check low-amount surge block. Skip it for a confirmation re-submission.
 		if ( ! $this->is_confirmation_submission( $entry ) && $this->surge_detector->is_blocked( (float) $this->amount ) ) {
-			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Payment processing is temporarily unavailable. Please try again later or contact the site owner.', 'wpforms-lite' );
+			wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, esc_html__( 'Payment processing is temporarily unavailable. Please try again later or contact the site owner.', 'wpforms-lite' ), $this->get_field_id() );
 
 			return true;
 		}
 
 		// Check per-IP and global rate limits.
 		if ( ! $this->is_rate_limit_ok() || ! $this->global_rate_limit->is_ok() ) {
-			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Unable to process payment, please try again later.', 'wpforms-lite' );
+			wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, esc_html__( 'Unable to process payment, please try again later.', 'wpforms-lite' ), $this->get_field_id() );
 
 			return true;
 		}
@@ -1238,7 +1238,7 @@ class Process {
 			$message
 		);
 
-		$this->display_error( $message );
+		$this->display_error( $message, true );
 
 		if ( $type === 'subscription' ) {
 			$title = esc_html__( 'Stripe subscription payment stopped by error', 'wpforms-lite' );
@@ -1250,13 +1250,35 @@ class Process {
 	}
 
 	/**
+	 * Get the ID of the Stripe field in the form.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return int Field ID, 0 when the form has no such field.
+	 */
+	private function get_field_id(): int {
+
+		$field_slug = $this->api->get_config( 'field_slug' );
+
+		foreach ( (array) ( $this->form_data['fields'] ?? [] ) as $field ) {
+			if ( $field_slug === ( $field['type'] ?? '' ) ) {
+				return (int) ( $field['id'] ?? 0 );
+			}
+		}
+
+		return 0;
+	}
+
+	/**
 	 * Display form error.
 	 *
 	 * @since 1.8.2
+	 * @since 2.0.6 Added the `$is_payment_failure` parameter.
 	 *
-	 * @param string $error Error to display.
+	 * @param string $error              Error to display.
+	 * @param bool   $is_payment_failure Whether the payment itself failed, not a check before it.
 	 */
-	private function display_error( $error ) {
+	private function display_error( $error, bool $is_payment_failure = false ) {
 
 		if ( ! $error ) {
 			return;
@@ -1274,11 +1296,20 @@ class Process {
 				continue;
 			}
 
-			if ( ! empty( $field['required'] ) ) {
+			if ( empty( $field['required'] ) ) {
+				continue;
+			}
+
+			// A check that stops the payment before it is taken, such as the amount, is fixed outside the payment field.
+			if ( ! $is_payment_failure ) {
 				wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = $error;
 
 				return;
 			}
+
+			wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, $error, (int) $field['id'] );
+
+			return;
 		}
 	}
 
@@ -1398,7 +1429,7 @@ class Process {
 			if ( ! $this->trial_rate_limit->is_ok() ) {
 				$this->log_error( esc_html__( 'Stripe security event: a trial signup was refused by the trial signups rate limit.', 'wpforms-lite' ) );
 
-				wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Unable to process payment, please try again later.', 'wpforms-lite' );
+				wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, esc_html__( 'Unable to process payment, please try again later.', 'wpforms-lite' ), $this->get_field_id() );
 
 				return;
 			}
@@ -1540,7 +1571,7 @@ class Process {
 
 		// Prevent form submission if a mismatch of the payment amount is detected.
 		if ( (int) $submitted_amount !== (int) $intent->amount ) {
-			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Irregular activity detected. Your submission has been declined and payment refunded.', 'wpforms-lite' );
+			wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, esc_html__( 'Irregular activity detected. Your submission has been declined and payment refunded.', 'wpforms-lite' ), $this->get_field_id() );
 
 			$args = [
 				'reason' => 'fraudulent',
@@ -1623,7 +1654,7 @@ class Process {
 	 */
 	private function decline_secondary_submission(): void {
 
-		wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Secondary form submission was declined.', 'wpforms-lite' );
+		wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, esc_html__( 'Secondary form submission was declined.', 'wpforms-lite' ), $this->get_field_id() );
 	}
 
 	/**

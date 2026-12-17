@@ -101,6 +101,8 @@ class Tasks {
 		}
 
 		add_action( EntryEmailsTask::ACTION, [ EntryEmailsTask::class, 'process' ] );
+		add_action( 'wpforms_tasks_start_executing', [ EntryEmailsTask::class, 'set_executing_context' ], 10, 2 );
+		add_action( 'wpforms_tasks_stop_executing', [ EntryEmailsTask::class, 'clear_executing_context' ] );
 		add_action( 'action_scheduler_after_execute', [ $this, 'clear_action_meta' ], PHP_INT_MAX, 2 );
 
 		add_action( 'action_scheduler_begin_execute', [ $this, 'start_executing' ], 1 );

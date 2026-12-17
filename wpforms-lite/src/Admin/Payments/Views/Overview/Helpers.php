@@ -24,7 +24,8 @@ class Helpers {
 	public static function get_subscription_description( $payment_id, $amount ) {
 
 		// Get the subscription period for the payment.
-		$period    = wpforms()->obj( 'payment_meta' )->get_single( $payment_id, 'subscription_period' );
+		// A one-time payment has none, and PHP 8.5 deprecates null as an array offset.
+		$period    = (string) wpforms()->obj( 'payment_meta' )->get_single( $payment_id, 'subscription_period' );
 		$intervals = ValueValidator::get_allowed_subscription_intervals();
 
 		// If the subscription period is not set or not allowed, return the amount only.

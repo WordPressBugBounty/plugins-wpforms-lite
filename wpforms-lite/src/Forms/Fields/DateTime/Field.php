@@ -78,6 +78,44 @@ class Field extends WPForms_Field {
 
 		// Set custom option wrapper classes.
 		add_filter( 'wpforms_builder_field_option_class', [ $this, 'field_option_class' ], 10, 2 );
+
+		add_filter( "wpforms_admin_builder_ajax_save_form_field_{$this->type}", [ $this, 'remove_empty_disabled_dates' ] );
+	}
+
+	/**
+	 * Remove the disabled dates rows that have neither a start nor an end date.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array|mixed $field_data Field settings.
+	 *
+	 * @return array
+	 */
+	public function remove_empty_disabled_dates( $field_data ): array {
+
+		$field_data = (array) $field_data;
+
+		if ( empty( $field_data['date_disabled_dates'] ) || ! is_array( $field_data['date_disabled_dates'] ) ) {
+			return $field_data;
+		}
+
+		$rows = array_filter(
+			$field_data['date_disabled_dates'],
+			static function ( $row ) {
+
+				return is_array( $row ) && ( ( $row['start'] ?? '' ) !== '' || ( $row['end'] ?? '' ) !== '' );
+			}
+		);
+
+		if ( ! $rows ) {
+			unset( $field_data['date_disabled_dates'] );
+
+			return $field_data;
+		}
+
+		$field_data['date_disabled_dates'] = array_values( $rows );
+
+		return $field_data;
 	}
 
 	/**
@@ -283,6 +321,9 @@ class Field extends WPForms_Field {
 			// Limit Days options.
 			$this->field_options_limit_days( $field );
 
+			// Disable Specific Dates options.
+			$this->field_options_disabled_dates( $field );
+
 		echo '</div>';
 
 		// Time.
@@ -312,6 +353,9 @@ class Field extends WPForms_Field {
 			esc_attr( $field['id'] ),
 			esc_attr( $field['id'] )
 		);
+			// Limit Hours options.
+			$this->field_options_limit_hours( $field );
+
 			$this->field_element(
 				'label',
 				$field,
@@ -380,9 +424,6 @@ class Field extends WPForms_Field {
 					esc_html__( 'Placeholder', 'wpforms-lite' )
 				);
 			echo '</div>';
-
-			// Limit Hours options.
-			$this->field_options_limit_hours( $field );
 
 		echo '</div>';
 
@@ -511,6 +552,107 @@ class Field extends WPForms_Field {
 				'content' => $output,
 				'class'   => ! isset( $field['date_disable_past_dates'] ) ? 'wpforms-hide' : '',
 			]
+		);
+	}
+
+	/**
+	 * Display the options disabling specific dates.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field settings.
+	 */
+	private function field_options_disabled_dates( array $field ): void {
+
+		$field_id = (int) $field['id'];
+		$output   = $this->field_element(
+			'toggle',
+			$field,
+			[
+				'slug'    => 'date_disable_dates',
+				'value'   => ! empty( $field['date_disable_dates'] ) ? '1' : '0',
+				'desc'    => esc_html__( 'Disable Specific Dates', 'wpforms-lite' ),
+				'tooltip' => esc_html__( 'Check this option to prevent specific dates, such as holidays, from being selected.', 'wpforms-lite' ),
+				'class'   => 'wpforms-panel-field-toggle',
+			],
+			false
+		);
+
+		$this->field_element(
+			'row',
+			$field,
+			[
+				'slug'    => 'date_disable_dates',
+				'content' => $output,
+			]
+		);
+
+		$rows         = ! empty( $field['date_disabled_dates'] ) && is_array( $field['date_disabled_dates'] ) ? array_values( $field['date_disabled_dates'] ) : [];
+		$rows         = $rows ? $rows : [ [] ];
+		$list_escaped = '';
+
+		foreach ( $rows as $index => $row ) {
+			$list_escaped .= $this->get_disabled_dates_row_escaped( $field_id, $index, is_array( $row ) ? $row : [] );
+		}
+
+		printf(
+			'<div
+				class="wpforms-field-option-row wpforms-field-option-row-date_disabled_dates wpforms-panel-field-toggle-body"
+				id="wpforms-field-option-row-%1$d-date_disabled_dates"
+				data-toggle="%2$s"
+				data-toggle-value="1"
+				data-field-id="%1$d"><ul class="wpforms-date-disabled-dates wpforms-undo-redo-container" id="wpforms-field-option-%1$d-date_disabled_dates_list" data-next-id="%3$d">%4$s</ul></div>',
+			esc_attr( $field_id ),
+			esc_attr( 'fields[' . $field_id . '][date_disable_dates]' ),
+			count( $rows ),
+			$list_escaped // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		);
+	}
+
+	/**
+	 * Get the markup of one disabled dates row.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param int   $field_id Field ID.
+	 * @param int   $index    Row index.
+	 * @param array $row      Saved row with `start`, `end`, `yearly` and `label` keys.
+	 *
+	 * @return string
+	 */
+	private function get_disabled_dates_row_escaped( int $field_id, int $index, array $row ): string {
+
+		$name      = sprintf( 'fields[%d][date_disabled_dates][%d]', $field_id, $index );
+		$start     = (string) ( $row['start'] ?? '' );
+		$end       = (string) ( $row['end'] ?? '' );
+		$is_yearly = ! empty( $row['yearly'] );
+		$last_day  = max( $start, $end ); // Saved ends can be reversed, and the range is read with them swapped.
+
+		// A one-off date that has passed no longer blocks anything, so the row is dimmed for cleanup.
+		$is_expired = ! $is_yearly && $last_day !== '' && strcmp( $last_day, current_time( 'Y-m-d' ) ) < 0;
+
+		return sprintf(
+			'<li class="wpforms-date-disabled-dates-row%1$s" data-index="%2$d">
+				<span class="wpforms-date-disabled-dates-date"><input type="text" class="wpforms-date-disabled-dates-start" name="%3$s[start]" value="%4$s" placeholder="%5$s" aria-label="%5$s"><i class="fa fa-calendar-o" aria-hidden="true"></i></span>
+				<span class="wpforms-date-disabled-dates-date"><input type="text" class="wpforms-date-disabled-dates-end" name="%3$s[end]" value="%6$s" placeholder="%7$s" aria-label="%7$s"><i class="fa fa-calendar-o" aria-hidden="true"></i></span>
+				<a href="#" class="wpforms-date-disabled-dates-add" title="%8$s"><i class="fa fa-plus-circle"></i></a>
+				<a href="#" class="wpforms-date-disabled-dates-remove" title="%9$s"><i class="fa fa-minus-circle"></i></a>
+				<input type="text" class="wpforms-date-disabled-dates-label" name="%3$s[label]" value="%10$s" placeholder="%11$s" aria-label="%11$s">
+				<label class="wpforms-date-disabled-dates-yearly"><input type="checkbox" name="%3$s[yearly]" value="1" %12$s> %13$s</label>
+			</li>',
+			$is_expired ? ' wpforms-date-disabled-dates-expired' : '',
+			$index,
+			esc_attr( $name ),
+			esc_attr( $start ),
+			esc_attr__( 'Start Date', 'wpforms-lite' ),
+			esc_attr( $end ),
+			esc_attr__( 'End Date', 'wpforms-lite' ),
+			esc_attr__( 'Add Date', 'wpforms-lite' ),
+			esc_attr__( 'Remove Date', 'wpforms-lite' ),
+			esc_attr( (string) ( $row['label'] ?? '' ) ),
+			esc_attr__( 'Label (Optional)', 'wpforms-lite' ),
+			checked( $is_yearly, true, false ),
+			esc_html__( 'Repeat Yearly', 'wpforms-lite' )
 		);
 	}
 

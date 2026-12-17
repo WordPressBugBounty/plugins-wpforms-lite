@@ -1156,6 +1156,7 @@ class Loader {
 			'Builder\Ranking',
 			'Builder\Confirmations',
 			'Builder\Notifications',
+			'Builder\ChatForms',
 			'Builder\PDF',
 			'Builder\AdoptionTooltips',
 			'Builder\QrCode',

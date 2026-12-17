@@ -14,6 +14,7 @@ class PageTitle extends SmartTag {
 	 *
 	 * @since 1.6.7
 	 * @since 2.0.3 Return the page title as plain text in every branch.
+	 * @since 2.0.6 Ignore the posted title in the form foot context.
 	 *
 	 * @param array  $form_data Form data.
 	 * @param array  $fields    List of fields.
@@ -29,8 +30,9 @@ class PageTitle extends SmartTag {
 			return wpforms_neutralize_html_tags( $page_title );
 		}
 
+		// The form foot is part of the rendered page, so its hidden input must carry the server-side title, never a request value.
 		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( ! empty( $_POST['page_title'] ) && ! is_array( $_POST['page_title'] ) ) {
+		if ( $this->context !== 'frontend-foot-hidden-input' && ! empty( $_POST['page_title'] ) && ! is_array( $_POST['page_title'] ) ) {
 			return wpforms_neutralize_html_tags( wp_unslash( $_POST['page_title'] ) );
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized

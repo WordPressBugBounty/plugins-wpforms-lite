@@ -2,7 +2,7 @@
 
 namespace WPForms\Integrations\AI\Admin\Builder;
 
-use WPForms\Integrations\LiteConnect\LiteConnect;
+use WPForms\Integrations\AI\Helpers;
 
 /**
  * AI Field Option class.
@@ -111,21 +111,9 @@ class FieldOption {
 			return [ $classes, $data, $attrs ];
 		}
 
-		// Lite, LC is not enabled.
-		if ( ! $is_pro && ! LiteConnect::is_enabled() && LiteConnect::is_allowed() ) {
-			$classes[] = 'enable-lite-connect-modal';
-			$classes[] = 'wpforms-prevent-default';
-		}
-
-		// Lite, LC is not configured or not allowed.
-		if ( ! $is_pro && ! LiteConnect::is_allowed() ) {
-			$classes[] = 'wpforms-prevent-default';
-			$classes[] = 'wpforms-inactive';
-			$classes[] = 'wpforms-help-tooltip';
-
-			$attrs['title'] = esc_html__( 'WPForms AI is not available on local sites.', 'wpforms-lite' );
-
-			$data['tooltip-position'] = 'top';
+		// Lite, LC is not enabled, not configured or not allowed.
+		if ( ! $is_pro ) {
+			return Helpers::get_lite_connect_button_attributes( $classes, $data, $attrs );
 		}
 
 		return [ $classes, $data, $attrs ];

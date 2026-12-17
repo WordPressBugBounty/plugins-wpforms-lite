@@ -2035,23 +2035,41 @@ class Frontend {
 	 */
 	private function get_datepicker_strings( array $strings ): array {
 
-		global $wp_locale;
-
-		if ( ! is_object( $wp_locale ) ) {
-			return $strings;
-		}
-
 		// Mirrors the condition that loads Flatpickr on the frontend.
 		// The Edit Entry screen shows the picker without rendering frontend forms, so the admin always gets the locale.
 		if ( ! is_admin() && ! $this->assets_global() && ! wpforms_has_field_type( 'date-time', $this->forms, true ) ) {
 			return $strings;
 		}
 
+		$locale = $this->get_datepicker_locale();
+
+		if ( $locale ) {
+			$strings['datepicker_locale'] = $locale;
+		}
+
+		return $strings;
+	}
+
+	/**
+	 * Get the Flatpickr locale built from the site's language.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return array Empty while WordPress has no locale object.
+	 */
+	public function get_datepicker_locale(): array {
+
+		global $wp_locale;
+
+		if ( ! is_object( $wp_locale ) ) {
+			return [];
+		}
+
 		// Names come from trusted WordPress translation files and pass through JSON as-is.
 		$weekdays = array_values( $wp_locale->weekday );
 		$months   = array_values( $wp_locale->month );
 
-		$strings['datepicker_locale'] = [
+		return [
 			'weekdays'         => [
 				'shorthand' => array_map( [ $wp_locale, 'get_weekday_abbrev' ], $weekdays ),
 				'longhand'  => $weekdays,
@@ -2074,8 +2092,6 @@ class Frontend {
 			'hourAriaLabel'    => __( 'Hour', 'wpforms-lite' ),
 			'minuteAriaLabel'  => __( 'Minute', 'wpforms-lite' ),
 		];
-
-		return $strings;
 	}
 
 	/**

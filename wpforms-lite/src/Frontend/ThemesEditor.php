@@ -33,6 +33,31 @@ class ThemesEditor {
 	const APPLIED_KEY = 'themes_applied';
 
 	/**
+	 * Style handles `enqueue_assets()` enqueues, in order; a dequeued set is enqueued again by name.
+	 *
+	 * @since 2.0.6
+	 */
+	const ASSET_STYLES = [ 'wpforms-font-awesome', 'minicolors', 'jquery-confirm', 'wpforms-themes-editor' ];
+
+	/**
+	 * Script handles `enqueue_assets()` enqueues, in order, before the education ones.
+	 *
+	 * @since 2.0.6
+	 */
+	const ASSET_SCRIPTS = [ 'minicolors', 'jquery-confirm', 'wpforms-themes-common', 'wpforms-generic-utils', 'wpforms-themes-editor' ];
+
+	/**
+	 * Script handles the first `enqueue_assets()` call enqueued, education included.
+	 *
+	 * Null until that call; later calls enqueue them again by name.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @var array|null
+	 */
+	private $enqueued_scripts;
+
+	/**
 	 * Embeds collector.
 	 *
 	 * @since 2.0.5
@@ -40,15 +65,6 @@ class ThemesEditor {
 	 * @var Embeds|null
 	 */
 	private $embeds;
-
-	/**
-	 * Whether the editor assets were enqueued.
-	 *
-	 * @since 2.0.5
-	 *
-	 * @var bool
-	 */
-	private $is_enqueued = false;
 
 	/**
 	 * Themes data of the running tier, set by the tier subclass.
@@ -127,6 +143,9 @@ class ThemesEditor {
 		}
 
 		add_action( 'wpforms_frontend_output', [ $this->get_embeds(), 'collect_form' ], 4 );
+
+		// Before `wp_print_media_templates`, which `wp_enqueue_media()` adds to `wp_footer` 10.
+		add_action( 'wp_footer', [ $this->get_embeds(), 'enqueue_media' ], 4 );
 		add_action( 'wpforms_wp_footer', [ $this, 'add_data' ] );
 		add_action( 'wpforms_wp_footer_end', [ $this, 'render_editor' ] );
 
@@ -313,6 +332,76 @@ class ThemesEditor {
 	}
 
 	/**
+	 * Re-home the custom themes a form brought from another site.
+	 *
+	 * A custom theme slug is unique only on the site that created it, so a carried
+	 * slug can name an unrelated theme here and that theme would override the form's own.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $form_data Form data.
+	 *
+	 * @return array
+	 */
+	public function adopt_imported_themes( array $form_data ): array {
+
+		$settings = (array) ( $form_data['settings'] ?? [] );
+
+		// Writing the custom themes file is gated on the same capability as every other writer of it.
+		$can_save = current_user_can( 'manage_options' );
+
+		foreach ( $this->get_theme_slot_keys( $settings ) as $key ) {
+			$form_data['settings'][ $key ] = $this->themes_data_obj->import_theme( $settings[ $key ], $can_save );
+		}
+
+		return $form_data;
+	}
+
+	/**
+	 * Give every theme slot of an exported form the values of the custom theme it renders with.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $form_data Form data.
+	 *
+	 * @return array
+	 */
+	public function export_themes( array $form_data ): array {
+
+		$settings = (array) ( $form_data['settings'] ?? [] );
+
+		foreach ( $this->get_theme_slot_keys( $settings ) as $key ) {
+			$form_data['settings'][ $key ] = $this->themes_data_obj->export_theme( $settings[ $key ] );
+		}
+
+		return $form_data;
+	}
+
+	/**
+	 * Get the keys of the form theme slots naming a theme.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $settings Form settings.
+	 *
+	 * @return array
+	 */
+	private function get_theme_slot_keys( array $settings ): array {
+
+		$keys = array_merge( [ 'themes' ], array_filter( array_keys( $settings ), [ Schema::class, 'is_surface_key' ] ) );
+
+		return array_values(
+			array_filter(
+				$keys,
+				static function ( $key ) use ( $settings ) {
+
+					return is_array( $settings[ $key ] ?? null ) && ! empty( $settings[ $key ]['wpformsTheme'] );
+				}
+			)
+		);
+	}
+
+	/**
 	 * Get the themes data of the running tier.
 	 *
 	 * @since 2.0.5
@@ -379,11 +468,16 @@ class ThemesEditor {
 	 */
 	public function enqueue_assets(): void {
 
-		if ( $this->is_enqueued ) {
+		// Set up earlier this request: WP 6.9+ may have dequeued them with a block that
+		// rendered empty, and the handles keep their inline data, so only the queue is restored.
+		if ( $this->enqueued_scripts !== null ) {
+			array_map( 'wp_enqueue_style', self::ASSET_STYLES );
+			array_map( 'wp_enqueue_script', $this->enqueued_scripts );
+
 			return;
 		}
 
-		$this->is_enqueued = true;
+		$this->enqueued_scripts = self::ASSET_SCRIPTS;
 
 		$min = wpforms_get_min_suffix();
 
@@ -467,6 +561,8 @@ class ThemesEditor {
 
 		if ( $education ) {
 			$education->enqueue();
+
+			$this->enqueued_scripts = array_merge( $this->enqueued_scripts, $education->get_script_handles() );
 		}
 	}
 

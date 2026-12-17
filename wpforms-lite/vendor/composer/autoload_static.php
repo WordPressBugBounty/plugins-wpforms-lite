@@ -401,6 +401,7 @@ class ComposerStaticInitWPForms
         'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\LockMiddleware' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/LockMiddleware.php',
         'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\MiddlewareInterface' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/MiddlewareInterface.php',
         'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\RateLimitMiddleware' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/RateLimitMiddleware.php',
+        'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\RefusalPauseMiddleware' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/RefusalPauseMiddleware.php',
         'WPForms\\Vendor\\ProductApi\\Http\\Request' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Request.php',
         'WPForms\\Vendor\\ProductApi\\Http\\Response' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Response.php',
         'WPForms\\Vendor\\ProductApi\\Options' => __DIR__ . '/../..' . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Options.php',

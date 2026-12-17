@@ -317,11 +317,18 @@ class Notifications extends Mailer {
 			'entry'
 		);
 
+		$failure_context = NotificationFailureLogger::get_context( (array) $this->form_data, $this->entry_id, $this->notification_id );
+
 		// Send the email immediately.
 		if ( $send_same_process || ! empty( $this->form_data['settings']['disable_entries'] ) ) {
-			$results = parent::send();
+			$results = ( new NotificationFailureLogger( $failure_context ) )->send(
+				function () {
+					return parent::send();
+				}
+			);
 		} else {
 			$results = (bool) ( new EntryEmailsTask() )
+				->notification_context( $failure_context )
 				->params(
 					$this->__get( 'to_email' ),
 					$this->__get( 'subject' ),

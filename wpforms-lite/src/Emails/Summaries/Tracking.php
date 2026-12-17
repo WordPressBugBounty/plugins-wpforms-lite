@@ -3,6 +3,7 @@
 namespace WPForms\Emails\Summaries;
 
 use WPForms\Helpers\EventCounter;
+use WPForms\Integrations\UsageTracking\UsageTracking;
 
 /**
  * Lifetime per-block counters for the weekly summary, reported through Usage Tracking.
@@ -70,12 +71,21 @@ class Tracking {
 	/**
 	 * Increment a counter.
 	 *
+	 * No-op while usage tracking is disabled.
+	 *
 	 * @since 2.0.3
 	 *
 	 * @param string $key   Block key.
 	 * @param string $event Event name.
 	 */
 	public function bump( string $key, string $event ): void {
+
+		$usage_tracking = wpforms()->obj( 'UsageTracking\UsageTracking' );
+
+		// The counters exist only for the usage tracking payload, so nothing is stored while tracking is off.
+		if ( ! $usage_tracking instanceof UsageTracking || ! $usage_tracking->allow_load() || ! $usage_tracking->is_enabled() ) {
+			return;
+		}
 
 		$this->counter->bump( $key, $event );
 	}

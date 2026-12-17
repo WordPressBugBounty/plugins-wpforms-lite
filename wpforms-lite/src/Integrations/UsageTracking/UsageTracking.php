@@ -4,9 +4,11 @@ namespace WPForms\Integrations\UsageTracking;
 
 use WPForms\Admin\Builder\Settings\QrCode;
 use WPForms\Admin\Builder\Templates;
+use WPForms\Db\Payments\Payment;
 use WPForms\Integrations\AI\Helpers as AIHelpers;
 use WPForms\Integrations\IntegrationInterface;
 use WPForms\Integrations\LiteConnect\Integration;
+use WPForms\Integrations\ProductApi\Events\SubmissionEvents;
 use WPForms\Lite\Reports\EntriesWindow;
 use WPForms\Migrations\Tasks\AntiSpamUpgradeTask;
 use WPForms\SetupChecklist\Checklist;
@@ -225,6 +227,7 @@ class UsageTracking implements IntegrationInterface {
 			'wpforms_settings'               => $this->get_settings( $forms ),
 			'wpforms_integration_active'     => $this->get_forms_integrations( $forms ),
 			'wpforms_payments_active'        => $this->get_payments_active( $forms ),
+			'wpforms_payments_volume'        => $this->get_payments_volume(),
 			'wpforms_product_quantities'     => [
 				'payment-single' => $this->count_fields_with_setting( $forms, 'payment-single', 'enable_quantity' ),
 				'payment-select' => $this->count_fields_with_setting( $forms, 'payment-select', 'enable_quantity' ),
@@ -614,6 +617,93 @@ class UsageTracking implements IntegrationInterface {
 		}
 
 		return array_count_values( $payments );
+	}
+
+	/**
+	 * Received payments count and total per currency and gateway, for the last 30 days and lifetime.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return array
+	 */
+	private function get_payments_volume(): array {
+
+		global $wpdb;
+
+		$table = Payment::get_table_name();
+
+		// Without this, a site whose payments table is missing logs a database error on every check-in.
+		if ( ! wpforms()->obj( 'payment' )->table_exists( $table ) ) {
+			return [];
+		}
+
+		$statuses = wpforms_wpdb_prepare_in( SubmissionEvents::RECEIVED_STATUSES );
+		$cutoff   = gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+
+		// Status, mode, is_published and form_id mirror SubmissionEvents::is_revenue(). No site-currency filter on purpose: rows report under their own currency.
+		// Empty gateway or currency marks a legacy migrated row that would become an empty array key; a zero total is a Stripe trial signup row.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = (array) $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT currency, gateway,
+					COUNT(*) AS count_lifetime,
+					SUM( total_amount ) AS total_lifetime,
+					SUM( CASE WHEN date_created_gmt >= %s THEN 1 ELSE 0 END ) AS count_30days,
+					SUM( CASE WHEN date_created_gmt >= %s THEN total_amount ELSE 0 END ) AS total_30days
+				FROM $table
+				WHERE status IN ( $statuses )
+					AND mode = 'live'
+					AND is_published = 1
+					AND form_id > 0
+					AND gateway <> ''
+					AND currency <> ''
+					AND total_amount > 0
+				GROUP BY currency, gateway",
+				$cutoff,
+				$cutoff
+			)
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		return $this->get_payments_volume_buckets( $rows );
+	}
+
+	/**
+	 * Reshape payments volume rows into currency and gateway buckets, for the last 30 days and lifetime.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $rows Rows grouped by currency and gateway, with lifetime and last 30 days counts and totals.
+	 *
+	 * @return array
+	 */
+	private function get_payments_volume_buckets( array $rows ): array {
+
+		// Totals are rounded after SQL summed them, so rounding never compounds per payment.
+		$make_entry = static function ( $count, $total ): array {
+			return [
+				'count' => (int) $count,
+				'total' => (int) round( (float) $total ),
+			];
+		};
+
+		$last_30days = [];
+		$lifetime    = [];
+
+		foreach ( $rows as $row ) {
+			$lifetime[ $row->currency ][ $row->gateway ] = $make_entry( $row->count_lifetime, $row->total_lifetime );
+
+			if ( (int) $row->count_30days > 0 ) {
+				$last_30days[ $row->currency ][ $row->gateway ] = $make_entry( $row->count_30days, $row->total_30days );
+			}
+		}
+
+		return array_filter(
+			[
+				'last_30days' => $last_30days,
+				'lifetime'    => $lifetime,
+			]
+		);
 	}
 
 	/**

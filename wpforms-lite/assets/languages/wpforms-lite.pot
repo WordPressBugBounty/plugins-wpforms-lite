@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WPForms Lite 2.0.5.3\n"
+"Project-Id-Version: WPForms Lite 2.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpforms-lite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T17:09:31+00:00\n"
+"POT-Creation-Date: 2026-12-14T08:32:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: wpforms-lite\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: includes/class-form.php:154
 #: includes/integrations.php:49
 #: lite/templates/admin/setup-wizard/shell.php:42
-#: src/Admin/Education/Builder/QrCode.php:103
+#: src/Admin/Education/Builder/QrCode.php:111
 #: src/Admin/PluginsCategory.php:155
 #: src/Emails/Templates/General.php:94
 #: src/Integrations/Abilities/Abilities.php:82
@@ -131,7 +131,7 @@ msgstr ""
 #: src/Admin/Payments/Views/Single.php:410
 #: src/Frontend/ThemesEditor/Data.php:554
 #: src/Frontend/ThemesEditor/Support.php:220
-#: src/Integrations/AI/Helpers.php:145
+#: src/Integrations/AI/Helpers.php:147
 #: src/Lite/Admin/Education/LiteConnect.php:266
 #: src/SetupChecklist/Page.php:146
 #: templates/admin/components/datepicker.php:74
@@ -140,7 +140,7 @@ msgid "Cancel"
 msgstr ""
 
 #: includes/admin/admin.php:230
-#: src/Forms/IconChoices.php:488
+#: src/Forms/IconChoices.php:528
 #: src/Integrations/PayPalCommerce/Fields/PayPalCommerce.php:966
 #: templates/admin/challenge/modal.php:74
 #: templates/builder/fullscreen/mobile-notice.php:25
@@ -153,7 +153,7 @@ msgstr ""
 #: src/Admin/Education/StringsTrait.php:26
 #: src/Forms/Locator.php:390
 #: src/Frontend/ThemesEditor/Data.php:553
-#: src/Integrations/AI/Helpers.php:181
+#: src/Integrations/AI/Helpers.php:183
 #: src/Lite/Admin/Education/LiteConnect.php:275
 #: templates/admin/dashboard/stat-card.php:90
 #: templates/builder/fullscreen/mobile-notice.php:28
@@ -283,7 +283,7 @@ msgid "Oops!"
 msgstr ""
 
 #: includes/admin/admin.php:268
-#: src/Forms/IconChoices.php:490
+#: src/Forms/IconChoices.php:530
 #: src/Frontend/ThemesEditor/Data.php:552
 msgid "Uh oh!"
 msgstr ""
@@ -759,9 +759,10 @@ msgid "You must provide a notification name"
 msgstr ""
 
 #: includes/admin/builder/class-builder.php:920
-#: includes/class-process.php:2205
+#: includes/class-process.php:2214
 #: lite/wpforms-lite.php:204
 #: src/Admin/Tools/Importers/PirateForms.php:464
+#: src/Emails/NotificationFailureLogger.php:124
 msgid "Default Notification"
 msgstr ""
 
@@ -787,7 +788,7 @@ msgid "Default Confirmation"
 msgstr ""
 
 #: includes/admin/builder/class-builder.php:926
-#: includes/admin/builder/class-builder.php:1814
+#: includes/admin/builder/class-builder.php:1815
 msgid "Save"
 msgstr ""
 
@@ -842,8 +843,8 @@ msgid "Changing the template on this form will delete existing fields, reset ext
 msgstr ""
 
 #: includes/admin/builder/class-builder.php:945
-#: includes/admin/builder/class-builder.php:1800
-#: includes/admin/builder/class-builder.php:1806
+#: includes/admin/builder/class-builder.php:1801
+#: includes/admin/builder/class-builder.php:1807
 msgid "Embed"
 msgstr ""
 
@@ -1251,37 +1252,37 @@ msgstr ""
 msgid "The form cannot be saved due to a <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">403 error</a>."
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1284
+#: includes/admin/builder/class-builder.php:1285
 msgid "Countries"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1288
+#: includes/admin/builder/class-builder.php:1289
 msgid "Countries Postal Code"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1292
+#: includes/admin/builder/class-builder.php:1293
 msgid "States"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1296
+#: includes/admin/builder/class-builder.php:1297
 msgid "States Postal Code"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1300
+#: includes/admin/builder/class-builder.php:1301
 #: src/Integrations/Stripe/TrialPeriod.php:102
 msgid "Months"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1304
+#: includes/admin/builder/class-builder.php:1305
 #: src/Integrations/Stripe/TrialPeriod.php:94
 msgid "Days"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1546
+#: includes/admin/builder/class-builder.php:1547
 msgid "Standard Form Preview"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1594
+#: includes/admin/builder/class-builder.php:1595
 #: src/Admin/Education/Admin/Settings/Geolocation.php:151
 #: src/Admin/Education/Admin/Tools/ExportEntries.php:83
 #: src/Admin/Education/Admin/Tools/ImportEntries.php:84
@@ -1293,7 +1294,7 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1725
+#: includes/admin/builder/class-builder.php:1726
 #: includes/admin/class-welcome.php:291
 #: lite/templates/education/builder/lite-connect/ai-modal.php:15
 #: lite/templates/education/lite-connect-modal.php:17
@@ -1304,30 +1305,30 @@ msgstr ""
 msgid "Sullie the WPForms mascot"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1731
+#: includes/admin/builder/class-builder.php:1732
 msgid "Now editing"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1740
+#: includes/admin/builder/class-builder.php:1741
 #: src/Admin/Forms/UserTemplates.php:125
 #: src/Admin/Settings/Email.php:213
 msgid "Template"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1749
+#: includes/admin/builder/class-builder.php:1750
 msgid "Help Ctrl+H"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1752
-#: src/Admin/Payments/Views/Overview/Helpers.php:107
+#: includes/admin/builder/class-builder.php:1753
+#: src/Admin/Payments/Views/Overview/Helpers.php:108
 msgid "Help"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1772
+#: includes/admin/builder/class-builder.php:1773
 msgid "Preview Form Ctrl+P"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1775
+#: includes/admin/builder/class-builder.php:1776
 #: includes/admin/settings-api.php:479
 #: src/Admin/Forms/Views.php:601
 #: src/Admin/Settings/Captcha/Page.php:196
@@ -1336,24 +1337,24 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1781
-#: includes/admin/builder/class-builder.php:1786
+#: includes/admin/builder/class-builder.php:1782
+#: includes/admin/builder/class-builder.php:1787
 msgid "More Preview Options"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1797
+#: includes/admin/builder/class-builder.php:1798
 msgid "You cannot embed a form template"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1805
+#: includes/admin/builder/class-builder.php:1806
 msgid "Embed Form Ctrl+B"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1813
+#: includes/admin/builder/class-builder.php:1814
 msgid "Save Form Ctrl+S"
 msgstr ""
 
-#: includes/admin/builder/class-builder.php:1818
+#: includes/admin/builder/class-builder.php:1819
 msgid "Exit Ctrl+Q"
 msgstr ""
 
@@ -1367,7 +1368,7 @@ msgstr ""
 #: includes/admin/builder/functions.php:314
 #: src/Forms/Fields/Addons/Coupon/Field.php:370
 #: src/Integrations/PayPalCommerce/Process/Base.php:259
-#: src/Integrations/PayPalCommerce/Process/Process.php:1319
+#: src/Integrations/PayPalCommerce/Process/Process.php:1329
 #: src/Integrations/Square/Process.php:762
 #: src/Integrations/Stripe/Fields/PaymentElementCreditCard.php:145
 msgid "Field #%d"
@@ -1379,8 +1380,8 @@ msgstr ""
 #: src/Admin/Settings/Email.php:369
 #: src/Forms/Fields/Addons/Map/Field.php:751
 #: src/Forms/Fields/Addons/Ranking/Field.php:264
-#: src/Forms/Fields/Rating/Field.php:233
-#: src/Forms/IconChoices.php:133
+#: src/Forms/Fields/Rating/Field.php:331
+#: src/Forms/IconChoices.php:134
 #: src/Frontend/Themes/Schema.php:705
 #: src/Integrations/PayPalCommerce/Fields/PayPalCommerce.php:424
 #: templates/builder/field-context-menu.php:106
@@ -1394,8 +1395,8 @@ msgstr ""
 #: src/Forms/Fields/Addons/Map/Field.php:750
 #: src/Forms/Fields/Addons/Ranking/Field.php:265
 #: src/Forms/Fields/Password/Field.php:132
-#: src/Forms/Fields/Rating/Field.php:232
-#: src/Forms/IconChoices.php:137
+#: src/Forms/Fields/Rating/Field.php:330
+#: src/Forms/IconChoices.php:138
 #: src/Frontend/Themes/Schema.php:704
 #: src/Integrations/PayPalCommerce/Fields/PayPalCommerce.php:423
 #: templates/builder/field-context-menu.php:96
@@ -1408,8 +1409,8 @@ msgstr ""
 #: src/Admin/Settings/Email.php:367
 #: src/Forms/Fields/Addons/Map/Field.php:749
 #: src/Forms/Fields/Addons/Ranking/Field.php:266
-#: src/Forms/Fields/Rating/Field.php:231
-#: src/Forms/IconChoices.php:141
+#: src/Forms/Fields/Rating/Field.php:329
+#: src/Forms/IconChoices.php:142
 #: src/Frontend/Themes/Schema.php:703
 #: src/Integrations/PayPalCommerce/Fields/PayPalCommerce.php:422
 #: templates/builder/field-context-menu.php:86
@@ -1810,7 +1811,7 @@ msgstr ""
 
 #: includes/admin/builder/panels/class-settings.php:164
 #: src/Integrations/Elementor/Widget.php:235
-#: src/SmartTags/SmartTags.php:223
+#: src/SmartTags/SmartTags.php:226
 msgid "Form Name"
 msgstr ""
 
@@ -3047,7 +3048,7 @@ msgstr ""
 #: src/Admin/AdminBarMenu.php:213
 #: src/Admin/Settings/Email.php:177
 #: src/Emails/Preview.php:406
-#: src/Integrations/Abilities/FieldRegistry.php:181
+#: src/Integrations/Abilities/FieldRegistry.php:190
 #: src/Integrations/ConstantContact/V3/Settings/FormBuilder.php:210
 #: src/Integrations/ConstantContact/V3/Settings/FormBuilder.php:229
 #: src/Integrations/ConstantContact/V3/Settings/FormBuilder.php:244
@@ -3164,7 +3165,7 @@ msgstr ""
 
 #. translators: %1$s - minimum characters count, %2$s - characters needed count.
 #: includes/admin/class-settings.php:577
-#: src/Forms/Fields/Traits/TextLengthLimit.php:176
+#: src/Forms/Fields/Traits/TextLengthLimit.php:161
 #: src/Frontend/Frontend.php:1904
 msgid "Minimum is %1$s characters. Characters needed: %2$s."
 msgstr ""
@@ -3175,7 +3176,7 @@ msgstr ""
 
 #. translators: %1$s - minimum words count, %2$s - words needed count.
 #: includes/admin/class-settings.php:587
-#: src/Forms/Fields/Traits/TextLengthLimit.php:177
+#: src/Forms/Fields/Traits/TextLengthLimit.php:162
 #: src/Frontend/Frontend.php:1912
 msgid "Minimum is %1$s words. Words needed: %2$s."
 msgstr ""
@@ -3186,7 +3187,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:596
 #: src/Forms/Fields/PaymentTotal/Field.php:387
-#: src/Frontend/Frontend.php:2103
+#: src/Frontend/Frontend.php:2119
 msgid "Payment is required."
 msgstr ""
 
@@ -3201,7 +3202,7 @@ msgid "Credit Card"
 msgstr ""
 
 #: includes/admin/class-settings.php:602
-#: src/Frontend/Frontend.php:2104
+#: src/Frontend/Frontend.php:2120
 msgid "Please enter a valid credit card number."
 msgstr ""
 
@@ -3561,7 +3562,7 @@ msgid "New Entry: %s"
 msgstr ""
 
 #: includes/class-form.php:634
-#: includes/class-process.php:1567
+#: includes/class-process.php:1576
 #: includes/templates/class-simple-contact-form.php:73
 #: lite/wpforms-lite.php:493
 #: lite/wpforms-lite.php:555
@@ -3580,103 +3581,103 @@ msgstr ""
 msgid "Head over to the Zapier settings in the Marketing tab or visit your <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Zapier account</a> to restore them."
 msgstr ""
 
-#: includes/class-process.php:231
+#: includes/class-process.php:240
 msgid "Invalid form."
 msgstr ""
 
-#: includes/class-process.php:256
+#: includes/class-process.php:265
 msgid "Attempt to submit corrupted post data."
 msgstr ""
 
 #. translators: %s - error unique ID.
-#: includes/class-process.php:300
+#: includes/class-process.php:309
 msgid "Missing form data on form submission process %s"
 msgstr ""
 
-#: includes/class-process.php:301
+#: includes/class-process.php:310
 msgid "Form data is not an array in `\\WPForms_Process::process()`. It might be caused by incorrect data returned by `wpforms_process_before_form_data` filter. Verify whether you have a custom code using this filter and debug value it is returning."
 msgstr ""
 
-#: includes/class-process.php:308
+#: includes/class-process.php:317
 msgid "Your form has not been submitted because data is missing from the entry."
 msgstr ""
 
 #. translators: %s - URL to the WForms Logs admin page.
-#: includes/class-process.php:313
+#: includes/class-process.php:322
 msgid "Check the WPForms &raquo; Tools &raquo; <a href=\"%s\">Logs</a> for more details."
 msgstr ""
 
 #. translators: %s - error unique ID.
-#: includes/class-process.php:328
+#: includes/class-process.php:337
 msgid "Error ID: %s."
 msgstr ""
 
-#: includes/class-process.php:452
-#: includes/class-process.php:614
-#: includes/class-process.php:1874
+#: includes/class-process.php:461
+#: includes/class-process.php:623
+#: includes/class-process.php:1883
 msgid "Form has not been submitted, please see the errors below."
 msgstr ""
 
-#: includes/class-process.php:476
+#: includes/class-process.php:485
 msgid "The form could not be submitted due to a security issue."
 msgstr ""
 
-#: includes/class-process.php:746
+#: includes/class-process.php:755
 msgid "Anti-spam Honeypot V2 verification was failed, please try again later."
 msgstr ""
 
-#: includes/class-process.php:804
+#: includes/class-process.php:813
 msgid "Direct POST requests are not allowed when the AJAX submission is enabled."
 msgstr ""
 
-#: includes/class-process.php:806
+#: includes/class-process.php:815
 msgid "Direct POST request"
 msgstr ""
 
-#: includes/class-process.php:1014
+#: includes/class-process.php:1023
 msgid "Please wait a little longer before submitting. We’re running a quick security check."
 msgstr ""
 
-#: includes/class-process.php:1086
+#: includes/class-process.php:1095
 msgid "Akismet"
 msgstr ""
 
 #. translators: %s - The CAPTCHA provider name.
-#: includes/class-process.php:1150
+#: includes/class-process.php:1159
 msgid "%s verification failed, please try again later."
 msgstr ""
 
-#: includes/class-process.php:1465
+#: includes/class-process.php:1474
 msgid "Uploaded files combined size exceeds allowed maximum."
 msgstr ""
 
-#: includes/class-process.php:1645
+#: includes/class-process.php:1654
 msgid "Redirecting…"
 msgstr ""
 
 #. translators: %1$.3f - total size of the selected files in megabytes, %2$.3f - allowed file upload limit in megabytes.
-#: includes/class-process.php:1876
+#: includes/class-process.php:1885
 msgid "The total size of the selected files %1$.3f MB exceeds the allowed limit %2$.3f MB."
 msgstr ""
 
 #. translators: %s - form name.
-#: includes/class-process.php:2010
+#: includes/class-process.php:2019
 #: lite/wpforms-lite.php:130
 msgid "New %s Entry"
 msgstr ""
 
 #. translators: %1$s - notification ID, %2$s - notification name.
-#: includes/class-process.php:2103
+#: includes/class-process.php:2112
 msgid "Notification #%1$s (\"%2$s\"): invalid Send To addresses were removed."
 msgstr ""
 
 #. translators: %1$s - notification ID, %2$s - notification name.
-#: includes/class-process.php:2150
+#: includes/class-process.php:2159
 msgid "Notification #%1$s (\"%2$s\"): invalid CC addresses were removed."
 msgstr ""
 
 #. translators: %1$s - notification ID, %2$s - notification name.
-#: includes/class-process.php:2179
+#: includes/class-process.php:2188
 msgid "Notification #%1$s (\"%2$s\") was not sent: no valid recipient address."
 msgstr ""
 
@@ -3720,50 +3721,50 @@ msgctxt "Widget"
 msgid "Display form description"
 msgstr ""
 
-#: includes/emails/class-emails.php:471
+#: includes/emails/class-emails.php:472
 msgid "You cannot send emails with WPForms_WP_Emails() until init/admin_init has been reached."
 msgstr ""
 
-#: includes/emails/class-emails.php:708
+#: includes/emails/class-emails.php:716
 #: src/Admin/Education/Fields.php:120
-#: src/Emails/Notifications.php:1141
+#: src/Emails/Notifications.php:1148
 #: src/Forms/Fields/Pagebreak/Field.php:46
 #: src/Forms/Fields/Pagebreak/Field.php:659
 msgid "Page Break"
 msgstr ""
 
-#: includes/emails/class-emails.php:712
-#: src/Emails/Notifications.php:1146
+#: includes/emails/class-emails.php:720
+#: src/Emails/Notifications.php:1153
 #: src/Forms/Fields/Html/Field.php:194
 msgid "HTML / Code Block"
 msgstr ""
 
-#: includes/emails/class-emails.php:716
+#: includes/emails/class-emails.php:724
 #: includes/integrations.php:52
 #: src/Admin/Education/Fields.php:144
-#: src/Emails/Notifications.php:1151
+#: src/Emails/Notifications.php:1158
 #: src/Forms/Fields/Content/Field.php:27
 #: src/Forms/Fields/Content/Field.php:108
 #: src/Integrations/AI/API/Forms.php:297
 msgid "Content"
 msgstr ""
 
-#: includes/emails/class-emails.php:745
-#: includes/emails/class-emails.php:827
-#: src/Emails/Notifications.php:706
-#: src/Emails/Notifications.php:891
+#: includes/emails/class-emails.php:753
+#: includes/emails/class-emails.php:835
+#: src/Emails/Notifications.php:713
+#: src/Emails/Notifications.php:898
 #: src/SmartTags/SmartTag/FieldHtmlId.php:39
 msgid "(empty)"
 msgstr ""
 
 #. translators: %d - field ID.
-#: includes/emails/class-emails.php:751
-#: includes/emails/class-emails.php:832
+#: includes/emails/class-emails.php:759
+#: includes/emails/class-emails.php:840
 msgid "Field ID #%s"
 msgstr ""
 
-#: includes/emails/class-emails.php:844
-#: src/Emails/Notifications.php:528
+#: includes/emails/class-emails.php:852
+#: src/Emails/Notifications.php:535
 msgid "An empty form was submitted."
 msgstr ""
 
@@ -3780,7 +3781,7 @@ msgstr ""
 #: includes/fields/class-base.php:679
 #: includes/fields/class-base.php:5108
 #: src/Integrations/PayPalCommerce/Process/Base.php:290
-#: src/Integrations/PayPalCommerce/Process/Process.php:1350
+#: src/Integrations/PayPalCommerce/Process/Process.php:1360
 #: src/Integrations/Square/Process.php:803
 msgid "Choice %d"
 msgstr ""
@@ -3815,7 +3816,7 @@ msgstr ""
 #: src/Admin/Settings/Captcha/Turnstile.php:95
 #: src/Forms/Fields/Addons/Signature/Field.php:146
 #: src/Forms/Fields/CustomCaptcha/Field.php:130
-#: src/Forms/Fields/DateTime/Field.php:234
+#: src/Forms/Fields/DateTime/Field.php:272
 #: templates/admin/dashboard/widgets/payments.php:159
 #: templates/admin/payments/single/payment-history.php:31
 #: templates/admin/payments/single/payment-history.php:50
@@ -3902,10 +3903,10 @@ msgstr ""
 #: includes/fields/class-base.php:2127
 #: includes/fields/class-base.php:2288
 #: includes/fields/class-select.php:330
-#: src/Emails/Notifications.php:1470
+#: src/Emails/Notifications.php:1477
 #: src/Forms/Fields/Addons/LikertScale/Field.php:253
 #: src/Forms/Fields/Addons/NetPromoterScore/Field.php:123
-#: src/Forms/Fields/FileUpload/Field.php:287
+#: src/Forms/Fields/FileUpload/Field.php:307
 #: src/Forms/Fields/PaymentSelect/Field.php:310
 msgid "Modern"
 msgstr ""
@@ -3913,10 +3914,10 @@ msgstr ""
 #: includes/fields/class-base.php:2128
 #: includes/fields/class-base.php:2289
 #: includes/fields/class-select.php:329
-#: src/Emails/Notifications.php:1460
+#: src/Emails/Notifications.php:1467
 #: src/Forms/Fields/Addons/LikertScale/Field.php:254
 #: src/Forms/Fields/Addons/NetPromoterScore/Field.php:124
-#: src/Forms/Fields/FileUpload/Field.php:288
+#: src/Forms/Fields/FileUpload/Field.php:308
 #: src/Forms/Fields/PaymentSelect/Field.php:309
 msgid "Classic"
 msgstr ""
@@ -3943,7 +3944,7 @@ msgid "Enable this option to use icons with the choices."
 msgstr ""
 
 #: includes/fields/class-base.php:2185
-#: src/Forms/Fields/Rating/Field.php:256
+#: src/Forms/Fields/Rating/Field.php:354
 msgid "Icon Color"
 msgstr ""
 
@@ -3952,7 +3953,7 @@ msgid "Select an accent color for the icon choices."
 msgstr ""
 
 #: includes/fields/class-base.php:2225
-#: src/Forms/Fields/Rating/Field.php:219
+#: src/Forms/Fields/Rating/Field.php:317
 msgid "Icon Size"
 msgstr ""
 
@@ -4170,7 +4171,7 @@ msgid "Showing the first %1$s choices.<br> All %2$s choices will be displayed wh
 msgstr ""
 
 #: includes/fields/class-checkbox.php:22
-#: src/Integrations/Abilities/FieldRegistry.php:201
+#: src/Integrations/Abilities/FieldRegistry.php:210
 msgid "Checkboxes"
 msgstr ""
 
@@ -4182,21 +4183,21 @@ msgstr ""
 #: includes/fields/class-checkbox.php:29
 #: includes/fields/class-radio.php:29
 #: includes/fields/class-select.php:59
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:247
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:254
 msgid "First Choice"
 msgstr ""
 
 #: includes/fields/class-checkbox.php:37
 #: includes/fields/class-radio.php:37
 #: includes/fields/class-select.php:64
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:248
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:255
 msgid "Second Choice"
 msgstr ""
 
 #: includes/fields/class-checkbox.php:45
 #: includes/fields/class-radio.php:45
 #: includes/fields/class-select.php:69
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:249
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:256
 msgid "Third Choice"
 msgstr ""
 
@@ -4209,7 +4210,7 @@ msgstr ""
 #: includes/fields/class-radio.php:265
 #: includes/fields/class-select.php:217
 #: src/Forms/Fields/Addons/Ranking/Field.php:147
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:183
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:190
 msgid "Generate Choices"
 msgstr ""
 
@@ -4400,7 +4401,7 @@ msgstr ""
 #: src/Admin/Forms/Table/Facades/Columns.php:67
 #: src/Emails/Preview.php:401
 #: src/Forms/Fields/Addons/Map/Field.php:733
-#: src/Integrations/Abilities/FieldRegistry.php:206
+#: src/Integrations/Abilities/FieldRegistry.php:215
 #: src/Integrations/PayPalCommerce/Admin/Builder/Traits/Content.php:266
 msgid "Name"
 msgstr ""
@@ -4410,9 +4411,9 @@ msgid "user, first, last"
 msgstr ""
 
 #: includes/fields/class-name.php:255
-#: src/Forms/Fields/DateTime/Field.php:119
-#: src/Forms/Fields/DateTime/Field.php:265
-#: src/Forms/Fields/DateTime/Field.php:366
+#: src/Forms/Fields/DateTime/Field.php:157
+#: src/Forms/Fields/DateTime/Field.php:303
+#: src/Forms/Fields/DateTime/Field.php:410
 #: src/Forms/Fields/Phone/Field.php:87
 #: src/Forms/Fields/Traits/CameraTrait.php:80
 msgid "Format"
@@ -4448,8 +4449,8 @@ msgstr ""
 #: src/Forms/Fields/Address/Field.php:341
 #: src/Forms/Fields/Address/Field.php:398
 #: src/Forms/Fields/Address/Field.php:454
-#: src/Forms/Fields/DateTime/Field.php:279
-#: src/Forms/Fields/DateTime/Field.php:380
+#: src/Forms/Fields/DateTime/Field.php:317
+#: src/Forms/Fields/DateTime/Field.php:424
 msgid "Placeholder"
 msgstr ""
 
@@ -4526,12 +4527,12 @@ msgid "Please provide a valid value."
 msgstr ""
 
 #: includes/fields/class-number.php:26
-#: src/Integrations/Abilities/FieldRegistry.php:186
+#: src/Integrations/Abilities/FieldRegistry.php:195
 msgid "Numbers"
 msgstr ""
 
 #: includes/fields/class-radio.php:22
-#: src/Integrations/Abilities/FieldRegistry.php:196
+#: src/Integrations/Abilities/FieldRegistry.php:205
 msgid "Multiple Choice"
 msgstr ""
 
@@ -4540,7 +4541,7 @@ msgid "radio"
 msgstr ""
 
 #: includes/fields/class-select.php:52
-#: src/Integrations/Abilities/FieldRegistry.php:191
+#: src/Integrations/Abilities/FieldRegistry.php:200
 msgid "Dropdown"
 msgstr ""
 
@@ -4562,7 +4563,7 @@ msgstr ""
 #: src/Forms/Fields/Addons/NetPromoterScore/Field.php:111
 #: src/Forms/Fields/Camera/Field.php:317
 #: src/Forms/Fields/EntryPreview/Field.php:145
-#: src/Forms/Fields/FileUpload/Field.php:274
+#: src/Forms/Fields/FileUpload/Field.php:294
 #: src/Forms/Fields/PaymentSelect/Field.php:296
 #: src/Frontend/Themes/Schema.php:942
 msgid "Style"
@@ -4574,7 +4575,7 @@ msgid "Classic style is the default one generated by your browser. Modern has a 
 msgstr ""
 
 #: includes/fields/class-text.php:26
-#: src/Integrations/Abilities/FieldRegistry.php:171
+#: src/Integrations/Abilities/FieldRegistry.php:180
 msgid "Single Line Text"
 msgstr ""
 
@@ -4626,7 +4627,7 @@ msgid "See Examples & Docs"
 msgstr ""
 
 #: includes/fields/class-textarea.php:26
-#: src/Integrations/Abilities/FieldRegistry.php:176
+#: src/Integrations/Abilities/FieldRegistry.php:185
 msgid "Paragraph Text"
 msgstr ""
 
@@ -6630,7 +6631,7 @@ msgid "I agree to enable %1$s to securely back up my entries and unlock the WPFo
 msgstr ""
 
 #: lite/templates/admin/setup-wizard/welcome.php:111
-#: src/Lite/Integrations/LiteConnect/LiteConnect.php:117
+#: src/Lite/Integrations/LiteConnect/LiteConnect.php:118
 msgid "Lite Connect"
 msgstr ""
 
@@ -7097,6 +7098,7 @@ msgstr ""
 #: src/Admin/Education/Builder/Captcha.php:121
 #: src/Admin/Settings/Captcha/Page.php:124
 #: src/Admin/Settings/Captcha/Page.php:147
+#: src/Frontend/Captcha.php:223
 msgid "CAPTCHA"
 msgstr ""
 
@@ -7121,7 +7123,7 @@ msgid "Entry Automation"
 msgstr ""
 
 #: src/Admin/AdminBarMenu.php:305
-#: src/Admin/Tools/Views/System.php:42
+#: src/Admin/Tools/Views/System.php:43
 msgid "System Info"
 msgstr ""
 
@@ -8823,15 +8825,15 @@ msgstr ""
 msgid "WPForms PDF Addon"
 msgstr ""
 
-#: src/Admin/Education/Builder/QrCode.php:98
+#: src/Admin/Education/Builder/QrCode.php:106
 msgid "Logo"
 msgstr ""
 
-#: src/Admin/Education/Builder/QrCode.php:109
+#: src/Admin/Education/Builder/QrCode.php:117
 msgid "QR Code Logo"
 msgstr ""
 
-#: src/Admin/Education/Builder/QrCode.php:113
+#: src/Admin/Education/Builder/QrCode.php:121
 msgid "Choose the image shown in the middle."
 msgstr ""
 
@@ -8876,7 +8878,7 @@ msgstr ""
 
 #: src/Admin/Education/Fields.php:37
 #: src/Forms/Fields/Phone/Field.php:32
-#: src/Integrations/Abilities/FieldRegistry.php:211
+#: src/Integrations/Abilities/FieldRegistry.php:220
 #: src/Integrations/ConstantContact/V3/ConstantContact.php:158
 #: src/Integrations/Drip/Helpers.php:61
 msgid "Phone"
@@ -8896,7 +8898,7 @@ msgstr ""
 
 #: src/Admin/Education/Fields.php:62
 #: src/Forms/Fields/DateTime/Field.php:60
-#: src/Integrations/Abilities/FieldRegistry.php:216
+#: src/Integrations/Abilities/FieldRegistry.php:225
 msgid "Date / Time"
 msgstr ""
 
@@ -8907,7 +8909,7 @@ msgstr ""
 
 #: src/Admin/Education/Fields.php:78
 #: src/Forms/Fields/FileUpload/Field.php:65
-#: src/Integrations/Abilities/FieldRegistry.php:221
+#: src/Integrations/Abilities/FieldRegistry.php:230
 msgid "File Upload"
 msgstr ""
 
@@ -8963,7 +8965,7 @@ msgid "Entry Preview"
 msgstr ""
 
 #: src/Admin/Education/Fields.php:168
-#: src/Forms/Fields/Rating/Field.php:35
+#: src/Forms/Fields/Rating/Field.php:52
 msgid "Rating"
 msgstr ""
 
@@ -9356,7 +9358,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Admin/Forms/ListTable.php:156
-#: src/Admin/Payments/Views/Overview/Helpers.php:74
+#: src/Admin/Payments/Views/Overview/Helpers.php:75
 #: src/Providers/Provider/Settings/PageIntegrations.php:160
 #: templates/admin/payments/single/payment-details.php:48
 msgid "N/A"
@@ -9461,13 +9463,13 @@ msgstr ""
 
 #: src/Admin/Forms/Table/Facades/Columns.php:83
 #: src/Admin/Payments/Views/Overview/Table.php:84
-#: src/Forms/Fields/DateTime/Field.php:132
-#: src/Forms/Fields/DateTime/Field.php:208
-#: src/Forms/Fields/DateTime/Field.php:669
-#: src/Forms/Fields/DateTime/Field.php:675
+#: src/Forms/Fields/DateTime/Field.php:170
+#: src/Forms/Fields/DateTime/Field.php:246
+#: src/Forms/Fields/DateTime/Field.php:811
+#: src/Forms/Fields/DateTime/Field.php:817
 #: src/Logger/ListTable.php:294
 #: src/Logger/ListTable.php:486
-#: src/SmartTags/SmartTags.php:227
+#: src/SmartTags/SmartTags.php:230
 #: templates/admin/dashboard/widgets/payments.php:158
 #: templates/admin/payments/single/payment-history.php:30
 #: templates/admin/payments/single/payment-history.php:47
@@ -11413,35 +11415,35 @@ msgstr ""
 msgid "Log events for specific users only. All users are logged by default."
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:65
+#: src/Admin/Tools/Views/System.php:66
 msgid "System Information"
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:71
+#: src/Admin/Tools/Views/System.php:72
 msgid "Copy System Information"
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:76
+#: src/Admin/Tools/Views/System.php:77
 msgid "Test SSL Connections"
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:77
+#: src/Admin/Tools/Views/System.php:78
 msgid "Click the button below to verify your web server can perform SSL connections successfully."
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:79
+#: src/Admin/Tools/Views/System.php:80
 msgid "Test Connection"
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:92
+#: src/Admin/Tools/Views/System.php:93
 msgid "Recreate custom tables"
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:93
+#: src/Admin/Tools/Views/System.php:94
 msgid "Click the button below to recreate WPForms custom database tables."
 msgstr ""
 
-#: src/Admin/Tools/Views/System.php:95
+#: src/Admin/Tools/Views/System.php:96
 msgid "Recreate Tables"
 msgstr ""
 
@@ -11651,25 +11653,30 @@ msgstr ""
 msgid "You cannot send emails with WPForms\\Emails\\Mailer until init/admin_init has been reached."
 msgstr ""
 
+#. translators: %1$s - notification ID, %2$s - notification name.
+#: src/Emails/NotificationFailureLogger.php:129
+msgid "Notification #%1$s (\"%2$s\") was not sent: the mailer returned an error."
+msgstr ""
+
 #. translators: %1$d - field ID.
-#: src/Emails/Notifications.php:1321
+#: src/Emails/Notifications.php:1328
 msgid "Field ID #%1$s"
 msgstr ""
 
-#: src/Emails/Notifications.php:1465
+#: src/Emails/Notifications.php:1472
 #: src/Forms/Fields/EntryPreview/Field.php:268
 msgid "Compact"
 msgstr ""
 
-#: src/Emails/Notifications.php:1475
+#: src/Emails/Notifications.php:1482
 msgid "Elegant"
 msgstr ""
 
-#: src/Emails/Notifications.php:1480
+#: src/Emails/Notifications.php:1487
 msgid "Tech"
 msgstr ""
 
-#: src/Emails/Notifications.php:1485
+#: src/Emails/Notifications.php:1492
 msgid "Plain Text"
 msgstr ""
 
@@ -12105,7 +12112,7 @@ msgid "Locations"
 msgstr ""
 
 #: src/Forms/Fields/Addons/Map/Field.php:744
-#: src/Forms/Fields/Rating/Field.php:182
+#: src/Forms/Fields/Rating/Field.php:279
 msgid "Icon"
 msgstr ""
 
@@ -12151,7 +12158,7 @@ msgid "Select the style for the net promoter score."
 msgstr ""
 
 #: src/Forms/Fields/Addons/NetPromoterScore/Field.php:148
-#: src/Forms/Fields/Rating/Field.php:319
+#: src/Forms/Fields/Rating/Field.php:416
 msgid "Lowest Score Label"
 msgstr ""
 
@@ -12161,7 +12168,7 @@ msgid "Not at all Likely"
 msgstr ""
 
 #: src/Forms/Fields/Addons/NetPromoterScore/Field.php:178
-#: src/Forms/Fields/Rating/Field.php:350
+#: src/Forms/Fields/Rating/Field.php:447
 msgid "Highest Score Label"
 msgstr ""
 
@@ -12361,29 +12368,27 @@ msgid "Missing Link Text"
 msgstr ""
 
 #: src/Forms/Fields/Camera/Field.php:168
-#: src/Forms/Fields/FileUpload/Field.php:313
+#: src/Forms/Fields/FileUpload/Field.php:333
 msgid "Store Files in WordPress Media Library"
 msgstr ""
 
 #: src/Forms/Fields/Camera/Field.php:169
-#: src/Forms/Fields/FileUpload/Field.php:314
+#: src/Forms/Fields/FileUpload/Field.php:334
 msgid "Check this option to store the final uploaded file in the WordPress Media Library"
 msgstr ""
 
 #: src/Forms/Fields/Camera/Field.php:215
 #: src/Forms/Fields/Camera/Field.php:376
-#: src/Forms/Fields/FileUpload/Field.php:600
+#: src/Forms/Fields/FileUpload/Field.php:697
 msgid "Capture With Your Camera"
 msgstr ""
 
 #: src/Forms/Fields/Camera/Field.php:267
-#: src/Forms/Fields/FileUpload/Field.php:154
 msgid "Max File Size"
 msgstr ""
 
 #. translators: %s - max upload size.
 #: src/Forms/Fields/Camera/Field.php:269
-#: src/Forms/Fields/FileUpload/Field.php:156
 msgid "Enter the max size of each file, in megabytes, to allow. If left blank, the value defaults to the maximum size the server allows which is %s."
 msgstr ""
 
@@ -12480,117 +12485,149 @@ msgstr ""
 msgid "Answer"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:120
+#: src/Forms/Fields/DateTime/Field.php:158
 msgid "Select format for the date field."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:131
+#: src/Forms/Fields/DateTime/Field.php:169
 msgid "Date and Time"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:133
-#: src/Forms/Fields/DateTime/Field.php:320
-#: src/Forms/Fields/DateTime/Field.php:682
+#: src/Forms/Fields/DateTime/Field.php:171
+#: src/Forms/Fields/DateTime/Field.php:364
+#: src/Forms/Fields/DateTime/Field.php:824
 msgid "Time"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:209
+#: src/Forms/Fields/DateTime/Field.php:247
 msgid "Advanced date options."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:223
+#: src/Forms/Fields/DateTime/Field.php:261
 msgid "Date Picker"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:228
+#: src/Forms/Fields/DateTime/Field.php:266
 msgid "Date Dropdown"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:304
+#: src/Forms/Fields/DateTime/Field.php:345
 msgid "15 minutes"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:305
+#: src/Forms/Fields/DateTime/Field.php:346
 msgid "30 minutes"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:306
+#: src/Forms/Fields/DateTime/Field.php:347
 msgid "1 hour"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:321
+#: src/Forms/Fields/DateTime/Field.php:365
 msgid "Advanced time options."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:344
+#: src/Forms/Fields/DateTime/Field.php:388
 msgid "Interval"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:448
+#: src/Forms/Fields/DateTime/Field.php:489
 msgid "Limit Days"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:449
+#: src/Forms/Fields/DateTime/Field.php:490
 msgid "Check this option to adjust which days of the week can be selected."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:466
+#: src/Forms/Fields/DateTime/Field.php:507
 msgid "Sun"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:467
+#: src/Forms/Fields/DateTime/Field.php:508
 msgid "Mon"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:468
+#: src/Forms/Fields/DateTime/Field.php:509
 msgid "Tue"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:469
+#: src/Forms/Fields/DateTime/Field.php:510
 msgid "Wed"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:470
+#: src/Forms/Fields/DateTime/Field.php:511
 msgid "Thu"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:471
+#: src/Forms/Fields/DateTime/Field.php:512
 msgid "Fri"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:472
+#: src/Forms/Fields/DateTime/Field.php:513
 msgid "Sat"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:500
+#: src/Forms/Fields/DateTime/Field.php:541
 msgid "Disable Today's Date"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:501
+#: src/Forms/Fields/DateTime/Field.php:542
 msgid "Check this option to prevent today's date from being selected."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:534
+#: src/Forms/Fields/DateTime/Field.php:574
+msgid "Disable Specific Dates"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:575
+msgid "Check this option to prevent specific dates, such as holidays, from being selected."
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:647
+msgid "Start Date"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:649
+msgid "End Date"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:650
+msgid "Add Date"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:651
+msgid "Remove Date"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:653
+msgid "Label (Optional)"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:655
+msgid "Repeat Yearly"
+msgstr ""
+
+#: src/Forms/Fields/DateTime/Field.php:676
 msgid "Limit Hours"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:535
+#: src/Forms/Fields/DateTime/Field.php:677
 msgid "Check this option to adjust the range of times that can be selected."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:795
+#: src/Forms/Fields/DateTime/Field.php:937
 msgid "Disable Past Dates"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:796
+#: src/Forms/Fields/DateTime/Field.php:938
 msgid "Check this option to prevent any previous date from being selected."
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:882
+#: src/Forms/Fields/DateTime/Field.php:1024
 msgid "Start Time"
 msgstr ""
 
-#: src/Forms/Fields/DateTime/Field.php:882
+#: src/Forms/Fields/DateTime/Field.php:1024
 msgid "End Time"
 msgstr ""
 
@@ -12679,58 +12716,83 @@ msgstr ""
 msgid "See More Details"
 msgstr ""
 
+#: src/Forms/Fields/FileUpload/Field.php:154
+msgid "File Size"
+msgstr ""
+
+#. translators: %s - max upload size.
+#: src/Forms/Fields/FileUpload/Field.php:156
+msgid "Enter the minimum and maximum size of each file, in megabytes. Leave Min blank for no minimum. If Max is left blank, the value defaults to the maximum size the server allows which is %s."
+msgstr ""
+
+#: src/Forms/Fields/FileUpload/Field.php:191
+msgid "Min (MB)"
+msgstr ""
+
 #: src/Forms/Fields/FileUpload/Field.php:194
+msgid "Max (MB)"
+msgstr ""
+
+#: src/Forms/Fields/FileUpload/Field.php:213
 msgid "Max File Uploads"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:195
+#: src/Forms/Fields/FileUpload/Field.php:214
 msgid "Enter the max number of files to allow. If left blank, the value defaults to 1."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:234
+#: src/Forms/Fields/FileUpload/Field.php:253
 msgid "Restrict Dimensions"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:235
+#: src/Forms/Fields/FileUpload/Field.php:254
 msgid "Reject images whose width or height in pixels is outside the limits below."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:250
+#: src/Forms/Fields/FileUpload/Field.php:269
 msgid "Exact Dimensions"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:251
+#: src/Forms/Fields/FileUpload/Field.php:270
 msgid "Min Dimensions"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:252
+#: src/Forms/Fields/FileUpload/Field.php:271
 msgid "Max Dimensions"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:275
+#: src/Forms/Fields/FileUpload/Field.php:295
 msgid "Modern Style supports multiple file uploads, displays a drag-and-drop upload box, and uses AJAX. Classic Style supports single file upload and displays a traditional upload button."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:391
+#: src/Forms/Fields/FileUpload/Field.php:436
 #: src/Frontend/Themes/Schema.php:1013
 msgid "Width"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:393
+#: src/Forms/Fields/FileUpload/Field.php:438
 #: src/Frontend/Themes/Schema.php:1023
 msgid "Height"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:446
+#: src/Forms/Fields/FileUpload/Field.php:491
 msgid "Min Dimensions can't be larger than Max Dimensions."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:476
+#: src/Forms/Fields/FileUpload/Field.php:511
+msgid "Resize Larger Images"
+msgstr ""
+
+#: src/Forms/Fields/FileUpload/Field.php:512
+msgid "Accept images larger than Max Dimensions and scale them down to fit, keeping their proportions, instead of rejecting them."
+msgstr ""
+
+#: src/Forms/Fields/FileUpload/Field.php:573
 msgid "Dimension limits don’t apply to photos taken with a camera, since users can’t control the image size their device captures."
 msgstr ""
 
 #. translators: %1$s: Choose File to Upload opening tag, %2$s: Choose File to Upload closing tag.
-#: src/Forms/Fields/FileUpload/Field.php:633
+#: src/Forms/Fields/FileUpload/Field.php:730
 #: templates/fields/file-upload/file-upload-backend.php:23
 msgid "Drag & Drop File or %1$sChoose File to Upload%2$s"
 msgid_plural "Drag & Drop Files or %1$sChoose Files to Upload%2$s"
@@ -12738,12 +12800,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: Choose Files to Upload opening tag, %2$s: Choose Files to Upload closing tag.
-#: src/Forms/Fields/FileUpload/Field.php:639
+#: src/Forms/Fields/FileUpload/Field.php:736
 msgid "Drag & Drop Files or %1$sChoose Files to Upload%2$s"
 msgstr ""
 
 #. translators: %1$s: Choose File to Upload opening tag, %2$s: Closing tag, %3$s: Capture With Camera opening tag.
-#: src/Forms/Fields/FileUpload/Field.php:645
+#: src/Forms/Fields/FileUpload/Field.php:742
 #: templates/fields/file-upload/file-upload-backend.php:19
 msgid "Drag & Drop File, %1$sChoose File to Upload%2$s, or %3$sCapture With Camera%2$s"
 msgid_plural "Drag & Drop Files, %1$sChoose Files to Upload%2$s, or %3$sCapture With Camera%2$s"
@@ -12751,60 +12813,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: Choose Files to Upload opening tag, %2$s: Closing tag, %3$s: Capture With Camera opening tag.
-#: src/Forms/Fields/FileUpload/Field.php:652
+#: src/Forms/Fields/FileUpload/Field.php:749
 msgid "Drag & Drop Files, %1$sChoose Files to Upload%2$s, or %3$sCapture With Camera%2$s"
 msgstr ""
 
 #. translators: % - max number of files as a template string (not a number), replaced by a number later.
-#: src/Forms/Fields/FileUpload/Field.php:658
+#: src/Forms/Fields/FileUpload/Field.php:755
 msgid "You can upload up to %s files."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:661
+#: src/Forms/Fields/FileUpload/Field.php:758
 msgid "Passwords Do Not Match"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:662
+#: src/Forms/Fields/FileUpload/Field.php:759
 msgid "Please check the password for the following fields: {fields}"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:663
+#: src/Forms/Fields/FileUpload/Field.php:760
 msgid "Passwords Are Empty"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:664
+#: src/Forms/Fields/FileUpload/Field.php:761
 msgid "Please enter a password for the following fields: {fields}"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:665
+#: src/Forms/Fields/FileUpload/Field.php:762
 msgid "Invalid Image Dimensions"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:666
+#: src/Forms/Fields/FileUpload/Field.php:763
 msgid "Min Dimensions can't be larger than Max Dimensions for the following fields: {fields}"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:667
+#: src/Forms/Fields/FileUpload/Field.php:764
 msgid "Cannot Enable Restrictions"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:668
+#: src/Forms/Fields/FileUpload/Field.php:765
 msgid "This field is attached to Notifications. In order to enable restrictions, please first remove it from File Upload Attachments in Notifications."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:669
+#: src/Forms/Fields/FileUpload/Field.php:766
 msgid "Cannot Enable Attachments"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:670
+#: src/Forms/Fields/FileUpload/Field.php:767
 msgid "The following fields ({fields}) cannot be attached to notifications because restrictions are enabled for them."
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:671
+#: src/Forms/Fields/FileUpload/Field.php:768
 msgid "All User Roles already selected"
 msgstr ""
 
-#: src/Forms/Fields/FileUpload/Field.php:672
+#: src/Forms/Fields/FileUpload/Field.php:769
 msgid "File Upload Restrictions can't be enabled because the current version of the Post Submissions addon is incompatible."
 msgstr ""
 
@@ -13206,69 +13268,81 @@ msgstr ""
 msgid "Smart"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:36
+#: src/Forms/Fields/Rating/Field.php:53
 msgid "review, emoji, star"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:115
+#: src/Forms/Fields/Rating/Field.php:92
+msgid "In order to use the Custom Icon option, an icon library must be downloaded and installed. It's quick and easy, and you'll only have to do this once."
+msgstr ""
+
+#: src/Forms/Fields/Rating/Field.php:212
 msgid "Scale"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:116
+#: src/Forms/Fields/Rating/Field.php:213
 msgid "Select rating scale"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:183
+#: src/Forms/Fields/Rating/Field.php:280
 msgid "Select icon to display"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:195
+#: src/Forms/Fields/Rating/Field.php:292
 msgid "Star"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:196
+#: src/Forms/Fields/Rating/Field.php:293
 msgid "Heart"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:197
+#: src/Forms/Fields/Rating/Field.php:294
 msgid "Thumb"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:198
+#: src/Forms/Fields/Rating/Field.php:295
 msgid "Smiley Face"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:220
+#: src/Forms/Fields/Rating/Field.php:296
+msgid "Custom Icon"
+msgstr ""
+
+#: src/Forms/Fields/Rating/Field.php:318
 msgid "Select the size of the rating icon"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:257
+#: src/Forms/Fields/Rating/Field.php:355
 msgid "Select the color for the rating icon"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:320
+#: src/Forms/Fields/Rating/Field.php:417
 msgid "This label indicates the lowest score on the scale."
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:351
+#: src/Forms/Fields/Rating/Field.php:448
 msgid "This label indicates the highest score on the scale."
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:381
+#: src/Forms/Fields/Rating/Field.php:478
 msgid "Label Position"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:382
+#: src/Forms/Fields/Rating/Field.php:479
 msgid "Select the position of the label"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:394
+#: src/Forms/Fields/Rating/Field.php:491
 #: src/Integrations/Stripe/Fields/PaymentElementCreditCard.php:108
 msgid "Above"
 msgstr ""
 
-#: src/Forms/Fields/Rating/Field.php:395
+#: src/Forms/Fields/Rating/Field.php:492
 msgid "Below"
+msgstr ""
+
+#: src/Forms/Fields/Rating/Field.php:536
+msgid "Choose Icon"
 msgstr ""
 
 #: src/Forms/Fields/Richtext/Field.php:77
@@ -13543,14 +13617,14 @@ msgid "Read-Only"
 msgstr ""
 
 #. translators: %s - limit characters number.
-#: src/Forms/Fields/Traits/TextLengthLimit.php:164
+#: src/Forms/Fields/Traits/TextLengthLimit.php:149
 msgid "Text can't exceed %d character."
 msgid_plural "Text can't exceed %d characters."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s - limit words number.
-#: src/Forms/Fields/Traits/TextLengthLimit.php:168
+#: src/Forms/Fields/Traits/TextLengthLimit.php:153
 msgid "Text can't exceed %d word."
 msgid_plural "Text can't exceed %d words."
 msgstr[0] ""
@@ -13564,48 +13638,48 @@ msgstr ""
 msgid "WPForms honeypot field triggered."
 msgstr ""
 
-#: src/Forms/IconChoices.php:489
+#: src/Forms/IconChoices.php:529
 msgid "Done!"
 msgstr ""
 
-#: src/Forms/IconChoices.php:501
+#: src/Forms/IconChoices.php:541
 msgid "In order to use the Icon Choices feature, an icon library must be downloaded and installed. It's quick and easy, and you'll only have to do this once."
 msgstr ""
 
-#: src/Forms/IconChoices.php:502
+#: src/Forms/IconChoices.php:542
 msgid "Installing Icon Library"
 msgstr ""
 
-#: src/Forms/IconChoices.php:503
+#: src/Forms/IconChoices.php:543
 msgid "This should only take a minute. Please don’t close or reload your browser window."
 msgstr ""
 
-#: src/Forms/IconChoices.php:504
+#: src/Forms/IconChoices.php:544
 msgid "The icon library has been installed successfully. We will now save your form and reload the form builder."
 msgstr ""
 
 #. translators: %s - WPForms Support URL.
-#: src/Forms/IconChoices.php:507
+#: src/Forms/IconChoices.php:547
 msgid "There was an error installing the icon library. Please try again later or <a href=\"%s\" target=\"_blank\" rel=\"noreferrer noopener\">contact support</a> if the issue persists."
 msgstr ""
 
-#: src/Forms/IconChoices.php:524
+#: src/Forms/IconChoices.php:564
 msgid "The icon library appears to be missing or damaged. It will now be reinstalled."
 msgstr ""
 
-#: src/Forms/IconChoices.php:525
+#: src/Forms/IconChoices.php:565
 msgid "Icon Picker"
 msgstr ""
 
-#: src/Forms/IconChoices.php:526
+#: src/Forms/IconChoices.php:566
 msgid "Browse or search for the perfect icon."
 msgstr ""
 
-#: src/Forms/IconChoices.php:527
+#: src/Forms/IconChoices.php:567
 msgid "Search 2000+ icons..."
 msgstr ""
 
-#: src/Forms/IconChoices.php:528
+#: src/Forms/IconChoices.php:568
 msgid "Sorry, we didn't find any matching icons."
 msgstr ""
 
@@ -13785,46 +13859,46 @@ msgstr ""
 msgid "Country list"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2064
+#: src/Frontend/Frontend.php:2082
 msgctxt "Date range separator."
 msgid "to"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2065
+#: src/Frontend/Frontend.php:2083
 msgctxt "Week number abbreviation in the date picker."
 msgid "Wk"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2066
+#: src/Frontend/Frontend.php:2084
 msgid "Scroll to increment"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2067
+#: src/Frontend/Frontend.php:2085
 msgid "Click to toggle"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2072
+#: src/Frontend/Frontend.php:2090
 msgid "Year"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2073
+#: src/Frontend/Frontend.php:2091
 msgid "Month"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2074
+#: src/Frontend/Frontend.php:2092
 msgid "Hour"
 msgstr ""
 
-#: src/Frontend/Frontend.php:2075
+#: src/Frontend/Frontend.php:2093
 msgid "Minute"
 msgstr ""
 
 #. translators: %s - URL to the troubleshooting guide.
-#: src/Frontend/Frontend.php:2298
+#: src/Frontend/Frontend.php:2314
 msgid "Heads up! WPForms has detected an issue with JavaScript on this page. JavaScript is required for this form to work properly, so this form may not work as expected. See our <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">troubleshooting guide</a> to learn more or contact support."
 msgstr ""
 
-#: src/Frontend/Frontend.php:2311
+#: src/Frontend/Frontend.php:2327
 msgid "This message is only displayed to site administrators."
 msgstr ""
 
@@ -14051,6 +14125,7 @@ msgid "Widget"
 msgstr ""
 
 #: src/Frontend/ThemesEditor/Data.php:542
+#: src/Integrations/Gutenberg/ThemesData.php:400
 msgid "Custom Theme"
 msgstr ""
 
@@ -14455,95 +14530,88 @@ msgstr ""
 msgid "Sorry, you are not allowed to dismiss."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:184
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:191
 msgid "Describe the choices you would like to create or use one of the examples below to get started."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:187
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:194
 msgid "<strong>What do you think of these choices?</strong> If you’re happy with them, you can insert these choices, or make changes by entering additional prompts."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:192
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:199
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:267
 #: src/Integrations/AI/Admin/Builder/Forms.php:269
 msgid "Learn More About WPForms AI"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:193
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:200
 msgid "It looks like you have some existing choices in this field. If you generate new choices, your existing choices will be overwritten. You can simply close this window if you’d like to keep your existing choices."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:194
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:201
 #: src/Integrations/AI/Admin/Builder/Forms.php:273
 msgid "What would you like to create?"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:195
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:202
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:269
 #: src/Integrations/AI/Admin/Builder/Forms.php:274
 msgid "Just a minute..."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:196
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:203
 msgid "Insert Choices"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:199
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:206
 msgid "An error occurred while generating choices."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:200
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:207
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:273
 #: src/Integrations/AI/Admin/Builder/Forms.php:277
-#: src/Integrations/AI/Helpers.php:154
+#: src/Integrations/AI/Helpers.php:156
 msgid "You've hit your daily AI request limit."
 msgstr ""
 
 #. translators: %s - WPForms contact support link.
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:205
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:212
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:285
 #: src/Integrations/AI/Admin/Builder/Forms.php:308
-#: src/Integrations/AI/Helpers.php:166
+#: src/Integrations/AI/Helpers.php:168
 msgid "You can make up to 50 AI requests per day. If you believe this is an error, <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">please contact WPForms support</a>."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:218
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:225
 msgid "Prohibited code has been removed from your choices."
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:223
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:230
 msgid "American public holidays with dates in brackets"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:227
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:234
 msgid "Provinces of Canada ordered by population"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:231
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:238
 msgid "Top 5 social networks in Europe"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:235
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:242
 msgid "Top 10 most spoken languages in the world"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:239
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:246
 msgid "Top 20 most popular tropical travel destinations"
 msgstr ""
 
-#: src/Integrations/AI/Admin/Builder/Enqueues.php:243
+#: src/Integrations/AI/Admin/Builder/Enqueues.php:250
 msgid "30 household item categories for a marketplace"
 msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FieldOption.php:69
 msgid "Open AI Modal"
-msgstr ""
-
-#: src/Integrations/AI/Admin/Builder/FieldOption.php:126
-#: src/Integrations/AI/Admin/Builder/FormEditor.php:213
-#: src/Integrations/AI/Admin/Builder/Forms.php:176
-#: src/Integrations/AI/Admin/Pages/Templates.php:70
-msgid "WPForms AI is not available on local sites."
 msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:198
@@ -14560,6 +14628,13 @@ msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:209
 msgid "Your AI edit didn't run because the form couldn't be saved. Please try again."
+msgstr ""
+
+#: src/Integrations/AI/Admin/Builder/FormEditor.php:213
+#: src/Integrations/AI/Admin/Builder/Forms.php:176
+#: src/Integrations/AI/Admin/Pages/Templates.php:70
+#: src/Integrations/AI/Helpers.php:287
+msgid "WPForms AI is not available on local sites."
 msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:266
@@ -14595,7 +14670,7 @@ msgid "Changes made. What's next?"
 msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:282
-#: src/Integrations/AI/Helpers.php:161
+#: src/Integrations/AI/Helpers.php:163
 msgid "Please try again."
 msgstr ""
 
@@ -14636,12 +14711,12 @@ msgid "Give negative feedback"
 msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:321
-#: src/Integrations/AI/Helpers.php:143
+#: src/Integrations/AI/Helpers.php:145
 msgid "Retry"
 msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/FormEditor.php:322
-#: src/Integrations/AI/Helpers.php:142
+#: src/Integrations/AI/Helpers.php:144
 msgid "Clear chat history"
 msgstr ""
 
@@ -14772,7 +14847,7 @@ msgstr ""
 
 #: src/Integrations/AI/Admin/Builder/Forms.php:203
 #: src/Integrations/AI/API/Http/Response.php:92
-#: src/Integrations/AI/Helpers.php:152
+#: src/Integrations/AI/Helpers.php:154
 msgid "There appears to be a network error."
 msgstr ""
 
@@ -14966,7 +15041,7 @@ msgstr ""
 
 #: src/Integrations/AI/Admin/Chat/Chat.php:438
 #: src/Integrations/AiMcp/AiMcp.php:208
-#: src/Lite/SetupWizard/Screen.php:201
+#: src/Lite/SetupWizard/Screen.php:230
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -14979,7 +15054,7 @@ msgid "Looking up your forms…"
 msgstr ""
 
 #: src/Integrations/AI/Admin/PrivacyPolicy.php:86
-msgid "This website uses AI features provided by WPForms. When a site administrator uses one of them (AI Forms, AI Choices, AI Form Editor or AI Chat), the text of their prompt and the configuration of the form being edited, which can include notification recipient email addresses, are sent to the WPForms AI service at wpformsapi.com, operated by Awesome Motive, Inc., and processed by OpenAI. Form entries submitted by visitors are never transmitted."
+msgid "This website uses AI features provided by WPForms. When a site administrator uses one of them (AI Forms, AI Choices, AI Form Editor or AI Chat), the text of their prompt and the configuration of the form being edited, which can include notification recipient email addresses, are sent to the WPForms AI service at wpformsapi.com, operated by Awesome Motive, Inc., and processed by OpenAI. These features never send the entries visitors submit."
 msgstr ""
 
 #. translators: %1$d - number of days within which identifiers are removed from stored prompts and AI responses, %2$d - number of days after which a stored record no longer carries the domain used for the request.
@@ -14987,15 +15062,23 @@ msgstr ""
 msgid "Prompts and AI responses are stored on infrastructure hosted by Cloudflare and PlanetScale, and error diagnostics are sent to Sentry. All processing takes place in the United States. Within %1$d days of a request, email addresses, phone numbers, web addresses, IP addresses and payment or bank account numbers are removed from the stored prompt and response, and after %2$d days the stored record no longer carries the domain used for the request."
 msgstr ""
 
-#: src/Integrations/AI/Admin/PrivacyPolicy.php:97
+#: src/Integrations/AI/Admin/PrivacyPolicy.php:93
+msgid "On forms with Chat Mode enabled, each answer a visitor types is sent, together with the current question and the last few messages of the conversation, to the WPForms AI service at wpformsapi.com, hosted in the United States and operated by Awesome Motive, Inc., and processed by OpenAI or Cloudflare Workers AI. The WPForms AI service does not store the answers or the conversation, only the form and field identifiers and the AI credits used, and its error diagnostics leave the answers out. OpenAI may keep the data for up to 30 days to monitor abuse and does not use it to train its models; Cloudflare Workers AI does not keep it."
+msgstr ""
+
+#: src/Integrations/AI/Admin/PrivacyPolicy.php:94
+msgid "A record of the conversation, including the answers the visitor typed, is stored with the form entry on this website and is deleted together with it. While the visitor is still answering, the conversation is also held temporarily on this website, and it is removed within a day if the form is not submitted. When voice input is enabled, the visitor's browser may send their speech to its vendor's speech recognition service."
+msgstr ""
+
+#: src/Integrations/AI/Admin/PrivacyPolicy.php:99
 msgid "The AI service is authenticated through WPForms Lite Connect at wpformsliteconnect.com."
 msgstr ""
 
-#: src/Integrations/AI/Admin/PrivacyPolicy.php:100
+#: src/Integrations/AI/Admin/PrivacyPolicy.php:102
 msgid "Site administrators can turn off all AI features under WPForms → Settings → Misc."
 msgstr ""
 
-#: src/Integrations/AI/Admin/PrivacyPolicy.php:105
+#: src/Integrations/AI/Admin/PrivacyPolicy.php:107
 msgid "This sample text covers the WPForms AI features. Include it only if the administrators of this site use them, and adjust it to match how your site is run."
 msgstr ""
 
@@ -15020,60 +15103,60 @@ msgstr ""
 msgid "API response: %1$s %2$s"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:140
+#: src/Integrations/AI/Helpers.php:142
 msgid "Great response!"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:141
+#: src/Integrations/AI/Helpers.php:143
 msgid "Bad response"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:144
+#: src/Integrations/AI/Helpers.php:146
 msgid "Yes, Continue"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:147
+#: src/Integrations/AI/Helpers.php:149
 msgid "Clear Chat History"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:148
+#: src/Integrations/AI/Helpers.php:150
 msgid "Are you sure you want to clear the AI chat history and start over?"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:151
+#: src/Integrations/AI/Helpers.php:153
 msgid "An error occurred."
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:153
+#: src/Integrations/AI/Helpers.php:155
 msgid "I'm not sure what to do with that."
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:158
+#: src/Integrations/AI/Helpers.php:160
 msgid "Prohibited code has been removed."
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:162
+#: src/Integrations/AI/Helpers.php:164
 msgid "Please try a different prompt. You might need to be more descriptive."
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:163
+#: src/Integrations/AI/Helpers.php:165
 msgid "Only basic styling tags are permitted. All other code deemed unsafe has been removed."
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:179
+#: src/Integrations/AI/Helpers.php:181
 msgid "Dock to the Left"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:179
+#: src/Integrations/AI/Helpers.php:181
 msgid "Dock to the Right"
 msgstr ""
 
-#: src/Integrations/AI/Helpers.php:180
+#: src/Integrations/AI/Helpers.php:182
 msgid "Open in Popup"
 msgstr ""
 
 #. translators: %s - WPForms Geolocation settings page link.
-#: src/Integrations/AI/Helpers.php:207
+#: src/Integrations/AI/Helpers.php:209
 msgid "The Map field needs a Places provider. Please configure Google Places or Mapbox in <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">WPForms → Settings → Geolocation</a> first."
 msgstr ""
 
@@ -15427,12 +15510,17 @@ msgid "Can't create themes storage file."
 msgstr ""
 
 #. translators: %s - custom theme name.
-#: src/Integrations/Gutenberg/ThemesData.php:185
+#: src/Integrations/Gutenberg/ThemesData.php:186
 msgid "%s – Elementor"
 msgstr ""
 
+#. translators: %s - custom theme name.
+#: src/Integrations/Gutenberg/ThemesData.php:476
+msgid "%s – Imported"
+msgstr ""
+
 #. translators: %s - WPForms documentation link.
-#: src/Integrations/LiteConnect/Integration.php:413
+#: src/Integrations/LiteConnect/Integration.php:435
 msgid "Your form entries can’t be backed up because WPForms can’t connect to the backup server. If you’d like to back up your entries, find out how to <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">fix entry backup issues</a>."
 msgstr ""
 
@@ -16372,7 +16460,7 @@ msgstr ""
 msgid "This subscription cannot be activated because there was an error with the capture API call."
 msgstr ""
 
-#: src/Integrations/PayPalCommerce/Process/Process.php:1148
+#: src/Integrations/PayPalCommerce/Process/Process.php:1158
 msgid "Irregular activity detected. Your submission has been declined."
 msgstr ""
 
@@ -17111,11 +17199,11 @@ msgstr ""
 msgid "Square subscription payment stopped, customer name not found."
 msgstr ""
 
-#: src/Integrations/Square/Process.php:859
+#: src/Integrations/Square/Process.php:870
 msgid "Square subscription payment stopped"
 msgstr ""
 
-#: src/Integrations/Square/Process.php:861
+#: src/Integrations/Square/Process.php:872
 msgid "Square payment stopped"
 msgstr ""
 
@@ -17585,7 +17673,7 @@ msgid "Payment processing is temporarily unavailable. Please try again later or 
 msgstr ""
 
 #: src/Integrations/Stripe/Process.php:313
-#: src/Integrations/Stripe/Process.php:1401
+#: src/Integrations/Stripe/Process.php:1432
 msgid "Unable to process payment, please try again later."
 msgstr ""
 
@@ -17626,23 +17714,23 @@ msgstr ""
 msgid "Stripe payment stopped by error"
 msgstr ""
 
-#: src/Integrations/Stripe/Process.php:1364
+#: src/Integrations/Stripe/Process.php:1395
 msgid "Stripe subscription payment stopped, missing form settings."
 msgstr ""
 
-#: src/Integrations/Stripe/Process.php:1369
+#: src/Integrations/Stripe/Process.php:1400
 msgid "Stripe subscription payment stopped, customer email not found."
 msgstr ""
 
-#: src/Integrations/Stripe/Process.php:1399
+#: src/Integrations/Stripe/Process.php:1430
 msgid "Stripe security event: a trial signup was refused by the trial signups rate limit."
 msgstr ""
 
-#: src/Integrations/Stripe/Process.php:1543
+#: src/Integrations/Stripe/Process.php:1574
 msgid "Irregular activity detected. Your submission has been declined and payment refunded."
 msgstr ""
 
-#: src/Integrations/Stripe/Process.php:1626
+#: src/Integrations/Stripe/Process.php:1657
 msgid "Secondary form submission was declined."
 msgstr ""
 
@@ -17715,11 +17803,11 @@ msgstr ""
 msgid "Build powerful automations that control what happens on form submission. Connect your forms to Google Sheets, Zoom, social media, membership plugins, elearning platforms, and more with Uncanny Automator."
 msgstr ""
 
-#: src/Integrations/UsageTracking/UsageTracking.php:142
+#: src/Integrations/UsageTracking/UsageTracking.php:144
 msgid "Allow Usage Tracking"
 msgstr ""
 
-#: src/Integrations/UsageTracking/UsageTracking.php:143
+#: src/Integrations/UsageTracking/UsageTracking.php:145
 msgid "By allowing us to track usage data, we can better help you, as we will know which WordPress configurations, themes, and plugins we should test."
 msgstr ""
 
@@ -17857,7 +17945,7 @@ msgstr ""
 
 #: src/Lite/Admin/Education/Admin/DidYouKnow.php:71
 #: src/Lite/Admin/Education/LiteConnect.php:255
-#: src/Lite/Integrations/LiteConnect/LiteConnect.php:118
+#: src/Lite/Integrations/LiteConnect/LiteConnect.php:119
 #: src/SetupChecklist/Config.php:155
 msgid "Enable Entry Backups"
 msgstr ""
@@ -17886,6 +17974,12 @@ msgstr ""
 
 #: src/Lite/Admin/Education/Admin/Settings/Gdpr.php:91
 msgid "Disable storage IP addresses, User Agent, and browser language on all forms. If unchecked, then this can be managed on a form-by-form basis inside the form builder under Settings → General"
+msgstr ""
+
+#: src/Lite/Admin/Education/Builder/ChatForms.php:89
+#: src/Lite/Admin/Education/Builder/ChatForms.php:105
+#: src/Lite/Admin/Education/Builder/ChatForms.php:115
+msgid "Chat Forms"
 msgstr ""
 
 #: src/Lite/Admin/Education/Builder/Confirmations.php:66
@@ -18111,12 +18205,12 @@ msgid "<strong>Entry Backup Failures Detected</strong><br>Some entry backups may
 msgstr ""
 
 #. translators: %s - upgrade to WPForms Pro landing page URL.
-#: src/Lite/Integrations/LiteConnect/LiteConnect.php:125
+#: src/Lite/Integrations/LiteConnect/LiteConnect.php:126
 msgid "<strong>Your form entries are not being stored locally, but are backed up remotely.</strong> If you <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpforms-upgrade-modal\">upgrade to WPForms PRO</a>, you can restore your entries and they’ll be available in the WordPress dashboard. Entry backups expire after 1 year."
 msgstr ""
 
 #. translators: %s - upgrade to WPForms Pro landing page URL.
-#: src/Lite/Integrations/LiteConnect/LiteConnect.php:140
+#: src/Lite/Integrations/LiteConnect/LiteConnect.php:141
 msgid "<strong>Your form entries are not being stored in WordPress, and your entry backups are not active.</strong> If there's a problem with deliverability, you'll lose form entries. We recommend that you enable Entry Backups, especially if you're considering <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpforms-upgrade-modal\">upgrading to WPForms PRO</a>."
 msgstr ""
 
@@ -18136,19 +18230,23 @@ msgstr ""
 msgid "There was an error while installing WPForms Pro. Please download it from wpforms.com and install it manually."
 msgstr ""
 
-#: src/Lite/SetupWizard/Screen.php:90
+#: src/Lite/SetupWizard/Screen.php:100
 msgid "Your session has expired. Please reload the page and try again."
 msgstr ""
 
-#: src/Lite/SetupWizard/Screen.php:96
+#: src/Lite/SetupWizard/Screen.php:106
 msgid "You are not allowed to run the Setup Wizard."
 msgstr ""
 
-#: src/Lite/SetupWizard/Screen.php:103
+#: src/Lite/SetupWizard/Screen.php:113
 msgid "The Setup Wizard is disabled on this site."
 msgstr ""
 
-#: src/Lite/SetupWizard/Screen.php:112
+#: src/Lite/SetupWizard/Screen.php:163
+msgid "The Setup Wizard can't reach your site from the internet, so it can't run on a local or private site."
+msgstr ""
+
+#: src/Lite/SetupWizard/Screen.php:166
 msgid "The Setup Wizard is temporarily unavailable. Please try again in a few minutes."
 msgstr ""
 
@@ -18159,7 +18257,7 @@ msgstr ""
 
 #: src/Logger/ListTable.php:292
 #: src/Logger/ListTable.php:500
-#: src/SmartTags/SmartTags.php:222
+#: src/SmartTags/SmartTags.php:225
 msgid "Form ID"
 msgstr ""
 
@@ -18202,7 +18300,7 @@ msgid "Entry ID"
 msgstr ""
 
 #: src/Logger/ListTable.php:524
-#: src/SmartTags/SmartTags.php:230
+#: src/SmartTags/SmartTags.php:233
 msgid "User ID"
 msgstr ""
 
@@ -18530,176 +18628,176 @@ msgstr ""
 msgid "Coupon (%s)"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:218
+#: src/SmartTags/SmartTags.php:221
 msgid "Site Administrator Email"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:219
+#: src/SmartTags/SmartTags.php:222
 msgid "Field ID"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:220
+#: src/SmartTags/SmartTags.php:223
 msgid "Field HTML ID"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:221
+#: src/SmartTags/SmartTags.php:224
 msgid "Field Value"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:224
+#: src/SmartTags/SmartTags.php:227
 msgid "Embedded Post/Page Title"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:225
+#: src/SmartTags/SmartTags.php:228
 msgid "Embedded Post/Page URL"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:226
+#: src/SmartTags/SmartTags.php:229
 msgid "Embedded Post/Page ID"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:228
+#: src/SmartTags/SmartTags.php:231
 msgid "Query String Variable"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:229
+#: src/SmartTags/SmartTags.php:232
 msgid "User IP Address"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:231
+#: src/SmartTags/SmartTags.php:234
 msgid "User Display Name"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:232
+#: src/SmartTags/SmartTags.php:235
 msgid "User Full Name"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:233
+#: src/SmartTags/SmartTags.php:236
 msgid "User First Name"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:234
+#: src/SmartTags/SmartTags.php:237
 msgid "User Last Name"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:235
+#: src/SmartTags/SmartTags.php:238
 msgid "Logged-in User's Email"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:236
+#: src/SmartTags/SmartTags.php:239
 msgid "User Meta"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:237
+#: src/SmartTags/SmartTags.php:240
 msgid "Author ID"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:238
+#: src/SmartTags/SmartTags.php:241
 msgid "Author Name"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:239
+#: src/SmartTags/SmartTags.php:242
 msgid "Author Email"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:240
+#: src/SmartTags/SmartTags.php:243
 msgid "Referrer URL"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:241
+#: src/SmartTags/SmartTags.php:244
 msgid "Login URL"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:242
+#: src/SmartTags/SmartTags.php:245
 msgid "Logout URL"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:243
+#: src/SmartTags/SmartTags.php:246
 msgid "Register URL"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:244
+#: src/SmartTags/SmartTags.php:247
 msgid "Lost Password URL"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:245
+#: src/SmartTags/SmartTags.php:248
 msgid "Unique Value"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:246
+#: src/SmartTags/SmartTags.php:249
 msgid "Site Name"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:247
+#: src/SmartTags/SmartTags.php:250
 #: templates/fields/total/summary-preview.php:77
 msgid "Order Summary"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:248
+#: src/SmartTags/SmartTags.php:251
 msgid "Trial End Date"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:249
+#: src/SmartTags/SmartTags.php:252
 msgid "Trial First Payment"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:283
+#: src/SmartTags/SmartTags.php:286
 msgid "Apply changes"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:284
+#: src/SmartTags/SmartTags.php:287
 msgid "Delete smart tag"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:285
+#: src/SmartTags/SmartTags.php:288
 msgid "edit"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:286
+#: src/SmartTags/SmartTags.php:289
 msgid "argument"
 msgstr ""
 
-#: src/SmartTags/SmartTags.php:287
+#: src/SmartTags/SmartTags.php:290
 msgid "Unknown Field"
 msgstr ""
 
 #. translators: %1$s - field ID, %2$s - field label.
-#: src/SmartTags/SmartTags.php:290
+#: src/SmartTags/SmartTags.php:293
 msgid "Field %1$s"
 msgstr ""
 
 #. translators: %1$s - field ID, %2$s - field label.
-#: src/SmartTags/SmartTags.php:292
+#: src/SmartTags/SmartTags.php:295
 msgid "Field value %1$s"
 msgstr ""
 
 #. translators: %1$s - field ID, %2$s - field label.
-#: src/SmartTags/SmartTags.php:294
+#: src/SmartTags/SmartTags.php:297
 msgid "Field HTML %1$s"
 msgstr ""
 
 #. translators: %1$s - Query String Variable.
-#: src/SmartTags/SmartTags.php:296
+#: src/SmartTags/SmartTags.php:299
 msgid "Query String Variable: %1$s"
 msgstr ""
 
 #. translators: %1$s - User meta key.
-#: src/SmartTags/SmartTags.php:298
+#: src/SmartTags/SmartTags.php:301
 msgid "User Meta: %1$s"
 msgstr ""
 
 #. translators: %1$s - Date format.
-#: src/SmartTags/SmartTags.php:300
+#: src/SmartTags/SmartTags.php:303
 msgid "Date: %1$s"
 msgstr ""
 
 #. translators: %1$s - Date format.
-#: src/SmartTags/SmartTags.php:302
+#: src/SmartTags/SmartTags.php:305
 msgid "Entry Date: %1$s"
 msgstr ""
 
 #. translators: %1$s - link to the WPForms.com doc article.
-#: src/SmartTags/SmartTags.php:316
+#: src/SmartTags/SmartTags.php:319
 msgid "Easily add dynamic information from various sources with <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Smart Tags</a>."
 msgstr ""
 
@@ -19895,6 +19993,23 @@ msgstr ""
 
 #: templates/integrations/ai/form-editor.php:24
 msgid "Smart Editing"
+msgstr ""
+
+#: templates/integrations/chat-forms/builder/default-screen.php:24
+msgid "Present Your Form as an AI-Powered Chat Conversation"
+msgstr ""
+
+#: templates/integrations/chat-forms/builder/default-screen.php:31
+msgid "Enable Chat Mode"
+msgstr ""
+
+#: templates/integrations/chat-forms/builder/default-screen.php:34
+msgid "Chat Mode uses AI to read your visitors' answers, which are sent to our AI provider to be processed. Visitors are told they're chatting with an AI assistant, but you'll want to mention this in your privacy policy too."
+msgstr ""
+
+#. translators: %s - link to the WPForms.com documentation article.
+#: templates/integrations/chat-forms/builder/description.php:16
+msgid "Visitors are asked one question at a time in a familiar chat thread, and their answers are mapped back to your existing fields, so entries, notifications, and integrations keep working exactly as they do today. Each field a visitor answers uses one credit. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More</a>"
 msgstr ""
 
 #: templates/integrations/constant-contact-v3/builder/connection.php:47

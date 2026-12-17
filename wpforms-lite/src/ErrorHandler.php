@@ -8,7 +8,11 @@
 
 namespace WPForms;
 
+use ActionScheduler_Abstract_QueueRunner;
+use Closure;
 use QM_Collectors;
+use ReflectionException;
+use ReflectionFunction;
 
 /**
  * Class ErrorHandler.
@@ -105,6 +109,9 @@ class ErrorHandler {
 			WP_PLUGIN_DIR . '/wpforms-form-pages/vendor/',
 			WP_PLUGIN_DIR . '/wpforms-geolocation/vendor/',
 			WP_PLUGIN_DIR . '/wpforms-getresponse/vendor/',
+			// The GetResponse SDK still calls curl_close(), deprecated in PHP 8.5. Hiding the notice keeps the call,
+			// and 2.0.1 is its latest release, so it needs a patch before a PHP version removes the function.
+			WP_PLUGIN_DIR . '/wpforms-getresponse/vendor_prefixed/',
 			WP_PLUGIN_DIR . '/wpforms-google-sheets/vendor/',
 			WP_PLUGIN_DIR . '/wpforms-hubspot/vendor/',
 			WP_PLUGIN_DIR . '/wpforms-lead-forms/vendor/',
@@ -171,6 +178,9 @@ class ErrorHandler {
 
 			// Some plugins destroy an error handler chain. Set the error handler again upon loading them.
 			add_action( 'plugins_loaded', [ $this, 'plugins_loaded' ], 1000 );
+
+			// Action Scheduler sets its own error handler for every task, so this one is not called there.
+			add_action( 'wpforms_tasks_start_executing', [ $this, 'replace_action_scheduler_error_handler' ] );
 		}
 
 		// Suppress the _load_textdomain_just_in_time() notices related the WPForms for WP 6.7+.
@@ -227,6 +237,83 @@ class ErrorHandler {
 	}
 
 	/**
+	 * Replace the Action Scheduler error handler while a WPForms task runs.
+	 *
+	 * Hooked to `wpforms_tasks_start_executing`, which fires only for WPForms tasks,
+	 * so tasks of other plugins keep the error handling they expect.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return void
+	 * @throws ReflectionException When the current error handler cannot be inspected.
+	 */
+	public function replace_action_scheduler_error_handler() {
+
+		$scheduler_handler = $this->get_current_error_handler();
+
+		if ( ! $this->is_action_scheduler_error_handler( $scheduler_handler ) ) {
+			return;
+		}
+
+		// Action Scheduler restores one handler after the task, even a failed one.
+		// Replacing its handler, not adding one above it, keeps the handlers in balance.
+		restore_error_handler();
+
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler
+		set_error_handler(
+			function ( int $level, string $message, string $file = '', int $line = 0 ) use ( $scheduler_handler ): bool {
+
+				// Action Scheduler throws an exception for any error it gets, so pass only the levels it asks for.
+				if ( $level & ( E_USER_ERROR | E_RECOVERABLE_ERROR ) ) {
+					return (bool) $scheduler_handler( $level, $message, $file, $line );
+				}
+
+				// Other errors go to the standard error handler, as they do in any other task.
+				return $this->is_suppressed_error( $level, $file );
+			}
+		);
+	}
+
+	/**
+	 * Get the current error handler.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return callable|null
+	 */
+	private function get_current_error_handler() {
+
+		// PHP returns the current handler only when another one is set.
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler
+		$handler = set_error_handler( null );
+
+		restore_error_handler();
+
+		return $handler;
+	}
+
+	/**
+	 * Whether the error handler was set by Action Scheduler.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param callable|null $handler Error handler.
+	 *
+	 * @return bool
+	 * @throws ReflectionException When the error handler cannot be inspected.
+	 */
+	private function is_action_scheduler_error_handler( $handler ): bool {
+
+		if ( ! $handler instanceof Closure ) {
+			return false;
+		}
+
+		$scope = ( new ReflectionFunction( $handler ) )->getClosureScopeClass();
+
+		return $scope && $scope->getName() === ActionScheduler_Abstract_QueueRunner::class;
+	}
+
+	/**
 	 * Error handler.
 	 *
 	 * @since 1.8.5
@@ -250,27 +337,42 @@ class ErrorHandler {
 
 		$this->handling = true;
 
-		if ( ( $level & $this->levels ) === 0 ) {
-			// Not served error level, use fallback error handler.
-			// phpcs:ignore PHPCompatibility.FunctionUse.ArgumentFunctionsReportCurrentValue.NeedsInspection
-			return $this->fallback_error_handler( func_get_args() );
+		if ( $this->is_suppressed_error( $level, $file ) ) {
+			$this->handling = false;
+
+			return true;
 		}
 
-		// Process error.
+		// Not served error level or directory, use fallback error handler.
+		// phpcs:ignore PHPCompatibility.FunctionUse.ArgumentFunctionsReportCurrentValue.NeedsInspection
+		return $this->fallback_error_handler( func_get_args() );
+	}
+
+	/**
+	 * Whether the error should be suppressed.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param int    $level Error level.
+	 * @param string $file  File produced an error.
+	 *
+	 * @return bool
+	 */
+	private function is_suppressed_error( int $level, string $file ): bool {
+
+		if ( ( $level & $this->levels ) === 0 ) {
+			return false;
+		}
+
 		$normalized_file = str_replace( DIRECTORY_SEPARATOR, '/', $file );
 
 		foreach ( $this->dirs as $dir ) {
 			if ( strpos( $normalized_file, $dir ) !== false ) {
-				$this->handling = false;
-
-				// Suppress deprecated errors from this directory.
 				return true;
 			}
 		}
 
-		// Not served directory, use fallback error handler.
-		// phpcs:ignore PHPCompatibility.FunctionUse.ArgumentFunctionsReportCurrentValue.NeedsInspection
-		return $this->fallback_error_handler( func_get_args() );
+		return false;
 	}
 
 	/**

@@ -6,6 +6,7 @@
 namespace WPForms\Admin\Tools\Views;
 
 use WPForms\Helpers\DB;
+use WPForms\Integrations\LiteConnect\Integration as LiteConnectIntegration;
 
 /**
  * Class System.
@@ -433,7 +434,9 @@ class System extends View {
 		$lc_enabled_since = wpforms_setting( 'lite-connect-enabled-since' );
 		$date             = $this->get_formatted_datetime( $lc_enabled_since );
 
-		if ( $lc_enabled ) {
+		if ( $lc_enabled && ! LiteConnectIntegration::is_connected() ) {
+			$string = 'Backup is enabled, but the site is not connected to the backup server';
+		} elseif ( $lc_enabled ) {
 			$string = $lc_enabled_since ? 'Backup is enabled since ' . $date : 'Backup is enabled';
 		} else {
 			$string = $lc_enabled_since ? 'Backup is not enabled. Previously was enabled since ' . $date : 'Backup is not enabled';

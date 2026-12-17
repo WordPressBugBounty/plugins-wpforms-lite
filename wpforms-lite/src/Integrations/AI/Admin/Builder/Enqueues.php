@@ -158,6 +158,13 @@ class Enqueues {
 			],
 		];
 
+		// Version the module URLs so a stale cached module cannot break the chat element after an update.
+		foreach ( $strings['modules'] as $index => $module ) {
+			$separator = strpos( $module['path'], '?' ) === false ? '?' : '&';
+
+			$strings['modules'][ $index ]['path'] = $module['path'] . $separator . 'ver=' . WPFORMS_VERSION;
+		}
+
 		/**
 		 * Filters the AI chat localize strings.
 		 *

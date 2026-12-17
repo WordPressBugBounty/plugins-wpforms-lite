@@ -215,9 +215,12 @@ class Captcha {
 			return;
 		}
 
+		// No aria-hidden: the input takes focus when validation fails, and Conversational Forms
+		// treats tabindex="-1" with aria-hidden="true" as the honeypot and skips the field.
 		printf(
-			'<input type="text" name="g-recaptcha-hidden" class="wpforms-recaptcha-hidden" style="position:absolute!important;clip:rect(0,0,0,0)!important;height:1px!important;width:1px!important;border:0!important;overflow:hidden!important;padding:0!important;margin:0!important;" data-rule-%1$s="1">',
-			esc_attr( $captcha_settings['provider'] )
+			'<input type="text" name="g-recaptcha-hidden" class="wpforms-recaptcha-hidden" style="position:absolute!important;clip:rect(0,0,0,0)!important;height:1px!important;width:1px!important;border:0!important;overflow:hidden!important;padding:0!important;margin:0!important;" tabindex="-1" aria-label="%2$s" data-rule-%1$s="1">',
+			esc_attr( $captcha_settings['provider'] ),
+			esc_attr__( 'CAPTCHA', 'wpforms-lite' )
 		);
 	}
 
@@ -606,6 +609,9 @@ class Captcha {
 
 			$data .= /** @lang JavaScript */
 				'var wpformsRecaptchaV3Execute = function ( callback ) {
+					if ( ! window.grecaptcha || typeof window.grecaptcha.execute !== "function" ) {
+						return;
+					}
 					grecaptcha.execute( "' . $captcha_settings['site_key'] . '", { action: "wpforms" } ).then( function ( token ) {
 						Array.prototype.forEach.call( document.getElementsByName( "wpforms[recaptcha]" ), function ( el ) {
 							el.value = token;
@@ -615,9 +621,11 @@ class Captcha {
 						}
 					} );
 				}
-				grecaptcha.ready( function () {
-					wpformsDispatchEvent( document, "wpformsRecaptchaLoaded", true );
-				} );
+				if ( window.grecaptcha && typeof window.grecaptcha.ready === "function" ) {
+					grecaptcha.ready( function () {
+						wpformsDispatchEvent( document, "wpformsRecaptchaLoaded", true );
+					} );
+				}
 			';
 		} elseif ( $captcha_settings['recaptcha_type'] === 'invisible' ) {
 			$data  = $polyfills;

@@ -3,6 +3,7 @@
 namespace WPForms\Integrations\Gutenberg;
 
 use WPForms\Frontend\CSSVars;
+use WPForms\Frontend\Themes\Schema;
 use WPForms\Frontend\Themes\SettingsSanitizer;
 use WPForms\Helpers\File;
 
@@ -364,6 +365,230 @@ abstract class ThemesData {
 		ksort( $stored );
 
 		return $stored === $settings;
+	}
+
+	/**
+	 * Point an imported theme slot at a custom theme holding the slot's own values, registering it when needed.
+	 *
+	 * A custom theme slug is only unique on the site that minted it, so on another site it can name a different theme.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $settings Stored theme slot of the imported form.
+	 * @param bool  $can_save Whether the current user may write the custom themes file.
+	 *
+	 * @return array
+	 */
+	public function import_theme( array $settings, bool $can_save ): array {
+
+		$slug = $this->resolve_slug( sanitize_key( $settings['wpformsTheme'] ?? '' ) );
+
+		// A stock theme resolves by slug on purpose.
+		if ( $slug === '' || ! empty( $this->get_wpforms_themes()[ $slug ] ) ) {
+			return $settings;
+		}
+
+		$custom = $this->get_custom_themes();
+
+		// An unknown slug not marked custom, such as a Pro stock theme on Lite, stays an orphan.
+		if ( ! isset( $custom[ $slug ] ) && ( $settings['isCustomTheme'] ?? '' ) !== 'true' ) {
+			return $settings;
+		}
+
+		$name  = is_string( $settings['themeName'] ?? null ) ? $settings['themeName'] : '';
+		$theme = [
+			'name'     => $name !== '' ? $name : __( 'Custom Theme', 'wpforms-lite' ),
+			'settings' => $this->sanitize_imported_theme_settings( $settings ),
+		];
+
+		[ $target, $already_stored, $theme['name'] ] = $this->locate_imported_theme( $slug, $theme, $custom, $name );
+
+		// A slug left unregistered would style the form from whatever a later fork saves under it.
+		if ( ! $already_stored && ! $this->register_imported_theme( $custom, $target, $theme, $can_save ) ) {
+			$settings['wpformsTheme']  = '';
+			$settings['isCustomTheme'] = '';
+
+			return $settings;
+		}
+
+		$settings['wpformsTheme'] = $target;
+
+		if ( $name !== '' ) {
+			$settings['themeName'] = $theme['name'];
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Export a form theme slot with the values it renders with.
+	 *
+	 * A custom theme overrides the slot at render time, and the slot keeps the values of its last save.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $settings Stored theme slot of the exported form.
+	 *
+	 * @return array
+	 */
+	public function export_theme( array $settings ): array {
+
+		$slug = $this->resolve_slug( sanitize_key( $settings['wpformsTheme'] ?? '' ) );
+
+		if ( $slug === '' || ! empty( $this->get_wpforms_themes()[ $slug ] ) ) {
+			return $settings;
+		}
+
+		$theme = $this->get_custom_themes()[ $slug ] ?? null;
+
+		if ( ! is_array( $theme ) ) {
+			return $settings;
+		}
+
+		$exported = array_merge(
+			$settings,
+			(array) ( $theme['settings'] ?? [] ),
+			[
+				'wpformsTheme'  => $settings['wpformsTheme'],
+				'isCustomTheme' => 'true',
+			]
+		);
+
+		if ( is_string( $theme['name'] ?? null ) && $theme['name'] !== '' ) {
+			$exported['themeName'] = $theme['name'];
+		}
+
+		return $exported;
+	}
+
+	/**
+	 * Get the name an imported theme takes when another custom theme already has its own.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $name Theme name the import carries.
+	 *
+	 * @return string
+	 */
+	private function get_imported_theme_name( string $name ): string {
+
+		/* translators: %s - custom theme name. */
+		return sprintf( __( '%s – Imported', 'wpforms-lite' ), $name );
+	}
+
+	/**
+	 * Write an imported theme to the custom themes file under the given slug.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array  $custom_themes Custom themes.
+	 * @param string $slug          Slug the theme takes.
+	 * @param array  $theme         Imported theme.
+	 * @param bool   $can_save      Whether the current user may write the custom themes file.
+	 *
+	 * @return bool Whether the theme was written.
+	 */
+	private function register_imported_theme( array $custom_themes, string $slug, array $theme, bool $can_save ): bool {
+
+		if ( ! $can_save || $this->is_custom_themes_file_unreadable() ) {
+			return false;
+		}
+
+		$custom_themes[ $slug ] = $theme;
+
+		if ( ! $this->update_custom_themes_file( $custom_themes ) ) {
+			return false;
+		}
+
+		// The next form of the same import must see the theme registered here.
+		$this->custom_themes = null;
+
+		return true;
+	}
+
+	/**
+	 * Find the slug an imported theme takes among the custom themes: the one holding it, or the first free copy slug.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $slug          Slug the imported form carries.
+	 * @param array  $theme         Imported theme.
+	 * @param array  $custom_themes Custom themes.
+	 * @param string $name          Theme name the slot carries, empty when it has none.
+	 *
+	 * @return array The slug, whether a theme with these settings and name is already there, and the name it has there.
+	 */
+	private function locate_imported_theme( string $slug, array $theme, array $custom_themes, string $name ): array {
+
+		$root   = (string) preg_replace( '/-copy-\d+$/', '', $slug );
+		$target = $slug;
+		$suffix = 0;
+
+		while ( isset( $custom_themes[ $target ] ) ) {
+			$stored      = [ 'settings' => $this->sanitize_imported_theme_settings( (array) ( $custom_themes[ $target ]['settings'] ?? [] ) ) ];
+			$stored_name = (string) ( $custom_themes[ $target ]['name'] ?? '' );
+
+			// The same values under another name stay a separate theme, or the form would show that name.
+			if ( $this->is_same_theme( $stored, $theme ) && ( $name === '' || in_array( $stored_name, [ $name, $this->get_imported_theme_name( $name ) ], true ) ) ) {
+				return [ $target, true, $stored_name ];
+			}
+
+			// The carried slug was checked first, so its own copy number is skipped.
+			do {
+				++$suffix;
+				$target = "{$root}-copy-{$suffix}";
+			} while ( $target === $slug );
+		}
+
+		// Two custom themes under one name could not be told apart in the picker.
+		if ( in_array( $theme['name'], array_column( $custom_themes, 'name' ), true ) ) {
+			return [ $target, false, $this->get_imported_theme_name( $theme['name'] ) ];
+		}
+
+		return [ $target, false, $theme['name'] ];
+	}
+
+	/**
+	 * Sanitize theme settings the way the custom themes file stores them, with no stored theme to inherit from.
+	 *
+	 * Both sides of an imported theme comparison go through it: a form slot keeps px values without the unit,
+	 * and a stored theme may lack keys added later.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $settings Theme settings or a form theme slot.
+	 *
+	 * @return array
+	 */
+	private function sanitize_imported_theme_settings( array $settings ): array {
+
+		return SettingsSanitizer::get_instance()->sanitize( $settings, [], Schema::STORAGE_THEME );
+	}
+
+	/**
+	 * Whether the custom themes file exists but cannot be read as a theme list.
+	 *
+	 * The list then reads as empty, and writing it would replace the themes the file still holds.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return bool
+	 */
+	private function is_custom_themes_file_unreadable(): bool {
+
+		$file_path = $this->get_custom_themes_file_path();
+
+		if ( ! $file_path ) {
+			return false;
+		}
+
+		$contents = File::get_contents( $file_path );
+
+		if ( $contents === false ) {
+			return file_exists( $file_path );
+		}
+
+		return $contents !== '' && ! is_array( json_decode( $contents, true ) );
 	}
 
 	/**

@@ -179,13 +179,17 @@ class AntiSpam {
 		);
 
 		// There must be no empty lines inside the script. Otherwise, wpautop adds <p> tags which break script execution.
+		// The script removes only its own element: jQuery runs injected markup scripts through a temporary node it removes itself.
 		printf(
 			"<script>
 				( function() {
 					const style = document.createElement( 'style' );
 					style.appendChild( document.createTextNode( '%s' ) );
 					document.head.appendChild( style );
-					document.currentScript?.remove();
+					const script = document.currentScript;
+					if ( script && script.closest( 'form' ) ) {
+						script.remove();
+					}
 				} )();
 			</script>",
 			esc_js( $styles )

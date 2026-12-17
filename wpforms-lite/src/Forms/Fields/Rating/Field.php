@@ -25,6 +25,23 @@ class Field extends WPForms_Field {
 	];
 
 	/**
+	 * Icon option value that switches the field to an icon from the Font Awesome library.
+	 *
+	 * @since 2.0.6
+	 */
+	protected const LIBRARY_ICON = 'library';
+
+	/**
+	 * Library icon preselected when the site owner switches to the icon library.
+	 *
+	 * @since 2.0.6
+	 */
+	protected const DEFAULT_LIBRARY_ICON = [
+		'icon'  => 'star',
+		'style' => 'solid',
+	];
+
+	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.9.4
@@ -55,6 +72,86 @@ class Field extends WPForms_Field {
 	protected function hooks(): void {
 
 		add_action( 'wpforms_builder_enqueues', [ $this, 'builder_enqueues' ] );
+		add_filter( 'wpforms_forms_icon_choices_is_active', [ $this, 'is_icon_library_active' ], 10, 2 );
+		add_filter( 'wpforms_builder_strings', [ $this, 'add_builder_strings' ] );
+	}
+
+	/**
+	 * Add the Rating field strings to the builder.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array|mixed $strings Builder strings.
+	 *
+	 * @return array
+	 */
+	public function add_builder_strings( $strings ): array {
+
+		$strings = (array) $strings;
+
+		$strings['rating_install_prompt_content'] = esc_html__( 'In order to use the Custom Icon option, an icon library must be downloaded and installed. It\'s quick and easy, and you\'ll only have to do this once.', 'wpforms-lite' );
+
+		return $strings;
+	}
+
+	/**
+	 * Require the icon library in the builder when a Rating field uses one of its icons.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param bool|mixed  $is_active Whether a field in the form needs the icon library.
+	 * @param array|false $form_data Form data.
+	 *
+	 * @return bool
+	 */
+	public function is_icon_library_active( $is_active, $form_data ): bool {
+
+		if ( $is_active || empty( $form_data['fields'] ) || ! is_array( $form_data['fields'] ) ) {
+			return (bool) $is_active;
+		}
+
+		foreach ( $form_data['fields'] as $field ) {
+			if ( isset( $field['type'] ) && $field['type'] === $this->type && $this->is_library_icon( $field ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether the field displays an icon from the Font Awesome library.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field settings.
+	 *
+	 * @return bool
+	 */
+	protected function is_library_icon( array $field ): bool {
+
+		return ( $field['icon'] ?? '' ) === self::LIBRARY_ICON;
+	}
+
+	/**
+	 * Get the library icon name and style chosen for the field.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field settings.
+	 *
+	 * @return array
+	 */
+	protected function get_library_icon( array $field ): array {
+
+		$icon  = sanitize_key( $field['library_icon'] ?? '' );
+		$style = sanitize_key( $field['library_icon_style'] ?? '' );
+
+		// The library has icons named after digits, and empty() reads "0" as not set.
+		return [
+			'icon'  => $icon !== '' ? $icon : self::DEFAULT_LIBRARY_ICON['icon'],
+			'style' => $style !== '' ? $style : self::DEFAULT_LIBRARY_ICON['style'],
+		];
 	}
 
 	/**
@@ -192,10 +289,11 @@ class Field extends WPForms_Field {
 				'slug'    => 'icon',
 				'value'   => ! empty( $field['icon'] ) ? esc_attr( $field['icon'] ) : 'star',
 				'options' => [
-					'star'   => esc_html__( 'Star', 'wpforms-lite' ),
-					'heart'  => esc_html__( 'Heart', 'wpforms-lite' ),
-					'thumb'  => esc_html__( 'Thumb', 'wpforms-lite' ),
-					'smiley' => esc_html__( 'Smiley Face', 'wpforms-lite' ),
+					'star'             => esc_html__( 'Star', 'wpforms-lite' ),
+					'heart'            => esc_html__( 'Heart', 'wpforms-lite' ),
+					'thumb'            => esc_html__( 'Thumb', 'wpforms-lite' ),
+					'smiley'           => esc_html__( 'Smiley Face', 'wpforms-lite' ),
+					self::LIBRARY_ICON => esc_html__( 'Custom Icon', 'wpforms-lite' ),
 				],
 			],
 			false
@@ -206,7 +304,7 @@ class Field extends WPForms_Field {
 			$field,
 			[
 				'slug'    => 'icon',
-				'content' => $lbl . $fld,
+				'content' => $lbl . $fld . $this->get_library_icon_select( $field ),
 			]
 		);
 
@@ -259,8 +357,7 @@ class Field extends WPForms_Field {
 			false
 		);
 
-		$icon_color = isset( $field['icon_color'] ) ? wpforms_sanitize_hex_color( $field['icon_color'] ) : '';
-		$icon_color = empty( $icon_color ) ? $this->get_default_icon_color() : $icon_color;
+		$icon_color = $this->get_icon_color( $field );
 
 		$fld = $this->field_element(
 			'color',
@@ -409,6 +506,42 @@ class Field extends WPForms_Field {
 	}
 
 	/**
+	 * Get the selector that opens the Icon Picker for a library icon.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field settings.
+	 *
+	 * @return string
+	 */
+	private function get_library_icon_select( array $field ): string {
+
+		$library_icon = $this->get_library_icon( $field );
+		$field_id     = wpforms_validate_field_id( $field['id'] );
+		$classes      = [ 'wpforms-icon-select' ];
+
+		if ( ! $this->is_library_icon( $field ) ) {
+			$classes[] = 'wpforms-hidden';
+		}
+
+		return sprintf(
+			'<div class="%1$s" title="%2$s" role="button" tabindex="0" style="--wpforms-icon-choices-color: %6$s;">
+				<i class="ic-fa-preview ic-fa-%3$s ic-fa-%4$s"></i>
+				<span>%4$s</span>
+				<i class="fa fa-edit"></i>
+				<input type="hidden" id="wpforms-field-option-%5$s-library_icon" name="fields[%5$s][library_icon]" value="%4$s" class="source-icon">
+				<input type="hidden" name="fields[%5$s][library_icon_style]" value="%3$s" class="source-icon-style">
+			</div>',
+			wpforms_sanitize_classes( $classes, true ),
+			esc_attr__( 'Choose Icon', 'wpforms-lite' ),
+			esc_attr( $library_icon['style'] ),
+			esc_attr( $library_icon['icon'] ),
+			esc_attr( $field_id ),
+			esc_attr( $this->get_icon_color( $field ) )
+		);
+	}
+
+	/**
 	 * Field preview inside the builder.
 	 *
 	 * @since 1.9.4
@@ -449,10 +582,9 @@ class Field extends WPForms_Field {
 
 		// Define data.
 		$scale      = ! empty( $field['scale'] ) ? esc_attr( $field['scale'] ) : 5;
-		$icon       = ! empty( $field['icon'] ) ? esc_attr( $field['icon'] ) : 'star';
 		$icon_size  = ! empty( $field['icon_size'] ) ? esc_attr( $field['icon_size'] ) : 'medium';
-		$icon_color = ! empty( $field['icon_color'] ) ? esc_attr( $field['icon_color'] ) : $this->get_default_icon_color();
-		$icon_class = $this->get_preview_icon_class( $icon );
+		$icon_color = $this->get_icon_color( $field );
+		$icon_class = $this->get_preview_icon_class( $field );
 
 		// Set icon size.
 		$icon_size_css = $this->get_icon_size_css( $icon_size );
@@ -462,7 +594,7 @@ class Field extends WPForms_Field {
 		// Primary input.
 		for ( $i = 1; $i <= 10; $i++ ) {
 			printf(
-				'<i class="fa %s %s rating-icon" aria-hidden="true" style="color:%s; display:%s; font-size:%dpx;"></i>',
+				'<i class="%s %s rating-icon" aria-hidden="true" style="color:%s; display:%s; font-size:%dpx;"></i>',
 				esc_attr( $icon_class ),
 				esc_attr( $icon_size ),
 				esc_attr( $icon_color ),
@@ -478,31 +610,38 @@ class Field extends WPForms_Field {
 	 * Get preview icon class based on the selected icon.
 	 *
 	 * @since 1.9.8
+	 * @since 2.0.6 Accept field settings and return the library icon classes.
 	 *
-	 * @param string $icon Selected icon.
+	 * @param array $field Field settings.
 	 *
 	 * @return string Icon class.
 	 */
-	private function get_preview_icon_class( string $icon ): string {
+	private function get_preview_icon_class( array $field ): string {
 
-		$icon_class = '';
+		if ( $this->is_library_icon( $field ) ) {
+			$library_icon = $this->get_library_icon( $field );
+
+			return "ic-fa-{$library_icon['style']} ic-fa-{$library_icon['icon']}";
+		}
+
+		$icon_class = 'fa';
 
 		// Set icon class.
-		switch ( $icon ) {
-			case 'star':
-				$icon_class = 'fa-star';
-				break;
-
+		switch ( $field['icon'] ?? 'star' ) {
 			case 'heart':
-				$icon_class = 'fa-heart';
+				$icon_class .= ' fa-heart';
 				break;
 
 			case 'thumb':
-				$icon_class = 'fa-thumbs-up';
+				$icon_class .= ' fa-thumbs-up';
 				break;
 
 			case 'smiley':
-				$icon_class = 'fa-smile-o';
+				$icon_class .= ' fa-smile-o';
+				break;
+
+			default:
+				$icon_class .= ' fa-star';
 				break;
 		}
 
@@ -590,6 +729,22 @@ class Field extends WPForms_Field {
 		return ! empty( $icon_sizes[ $render_engine ][ $icon_size ] )
 			? $icon_sizes[ $render_engine ][ $icon_size ]
 			: $default;
+	}
+
+	/**
+	 * Get the field's Icon Color, or the default one when it is missing or not a hex color.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $field Field settings.
+	 *
+	 * @return string
+	 */
+	private function get_icon_color( array $field ): string {
+
+		$icon_color = wpforms_sanitize_hex_color( $field['icon_color'] ?? '' );
+
+		return $icon_color !== '' ? $icon_color : $this->get_default_icon_color();
 	}
 
 	/**

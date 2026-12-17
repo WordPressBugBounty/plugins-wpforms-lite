@@ -346,6 +346,7 @@ return array(
     'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\LockMiddleware' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/LockMiddleware.php',
     'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\MiddlewareInterface' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/MiddlewareInterface.php',
     'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\RateLimitMiddleware' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/RateLimitMiddleware.php',
+    'WPForms\\Vendor\\ProductApi\\Http\\Middleware\\RefusalPauseMiddleware' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Middleware/RefusalPauseMiddleware.php',
     'WPForms\\Vendor\\ProductApi\\Http\\Request' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Request.php',
     'WPForms\\Vendor\\ProductApi\\Http\\Response' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Http/Response.php',
     'WPForms\\Vendor\\ProductApi\\Options' => $baseDir . '/vendor_prefixed/awesomemotive/wpforms-product-api-client/src/Options.php',

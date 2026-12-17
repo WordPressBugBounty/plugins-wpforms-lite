@@ -2,6 +2,7 @@
 
 namespace WPForms\Lite\Integrations\LiteConnect;
 
+use WPForms\Integrations\LiteConnect\API;
 use WPForms\Integrations\UsageTracking\UsageTracking;
 
 /**
@@ -189,6 +190,8 @@ class LiteConnect extends \WPForms\Integrations\LiteConnect\LiteConnect {
 			$settings[ UsageTracking::SETTINGS_SLUG ] = true;
 		}
 
+		$this->maybe_reset_connection_attempts( $old_settings );
+
 		$since = self::SETTINGS_SLUG . '-since';
 		$email = self::SETTINGS_SLUG . '-email';
 
@@ -202,5 +205,25 @@ class LiteConnect extends \WPForms\Integrations\LiteConnect\LiteConnect {
 		}
 
 		return $settings;
+	}
+
+	/**
+	 * Grant a new set of attempts to connect to the backup server when Lite Connect is turned on.
+	 *
+	 * Runs on every screen that turns it on. Without it, a site that used up its attempts
+	 * would stay enabled and never ask for a site key again.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $old_settings Stored WPForms settings.
+	 */
+	private function maybe_reset_connection_attempts( array $old_settings ): void {
+
+		// Lite Connect was already on, so the attempts in progress keep counting towards the limit.
+		if ( ! empty( $old_settings[ self::SETTINGS_SLUG ] ) ) {
+			return;
+		}
+
+		update_option( API::GENERATE_KEY_ATTEMPT_COUNTER_OPTION, 0 );
 	}
 }

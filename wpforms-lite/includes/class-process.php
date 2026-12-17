@@ -108,6 +108,15 @@ class WPForms_Process {
 	private $email_handler;
 
 	/**
+	 * Footer errors set together with the field they belong to, keyed by form ID.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @var array
+	 */
+	private $field_footer_errors = [];
+
+	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
@@ -2436,6 +2445,13 @@ class WPForms_Process {
 			$response['errors']['field'] = $field_errors;
 		}
 
+		$footer_error_field = $this->get_footer_error_field( (int) $form_id, $errors );
+
+		// Lets a multipage form show the footer error on the page of the field it belongs to.
+		if ( $footer_error_field !== null ) {
+			$response['footer_error_field'] = $footer_error_field;
+		}
+
 		// phpcs:ignore WPForms.Comments.PHPDocHooks.RequiredHookDocumentation, WPForms.PHP.ValidateHooks.InvalidHookName
 		$response = apply_filters( 'wpforms_ajax_submit_errors_response', $response, $form_id, $form_data );
 
@@ -2443,6 +2459,49 @@ class WPForms_Process {
 		do_action( 'wpforms_ajax_submit_completed', $form_id, $response );
 
 		wp_send_json_error( $response );
+	}
+
+	/**
+	 * Stop the submission with a footer error that belongs to a field.
+	 *
+	 * A multipage form shows it on the page of that field, or on the page the visitor
+	 * submitted from when the error has no field, such as a payment taken in a popup.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param int    $form_id  Form ID.
+	 * @param string $error    Error message.
+	 * @param int    $field_id ID of the field the error belongs to, 0 when it has none.
+	 */
+	public function set_field_footer_error( int $form_id, string $error, int $field_id = 0 ): void {
+
+		$this->errors[ $form_id ]['footer']    = $error;
+		$this->field_footer_errors[ $form_id ] = [
+			'error'    => $error,
+			'field_id' => $field_id,
+		];
+	}
+
+	/**
+	 * Get the ID of the field the footer error belongs to.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param int   $form_id Form ID.
+	 * @param array $errors  Form errors.
+	 *
+	 * @return int|null Field ID, 0 for an error without a field, null when the footer error was not set with a field.
+	 */
+	private function get_footer_error_field( int $form_id, array $errors ): ?int {
+
+		$field_error = $this->field_footer_errors[ $form_id ] ?? [];
+
+		// Another footer error may have replaced it since, such as a spam filter message.
+		if ( empty( $field_error['error'] ) || $field_error['error'] !== ( $errors['footer'] ?? '' ) ) {
+			return null;
+		}
+
+		return $field_error['field_id'];
 	}
 
 	/**

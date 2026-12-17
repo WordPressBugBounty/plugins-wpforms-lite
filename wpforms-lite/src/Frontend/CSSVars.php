@@ -815,7 +815,19 @@ class CSSVars {
 		$vars          = $this->apply_background_style( $vars, $attr );
 		$size_css_vars = $this->get_size_css_vars( $attr );
 
-		return array_merge( $vars, $size_css_vars );
+		/**
+		 * Filter the CSS variables built from a set of theme settings.
+		 *
+		 * An integration adds the variables of its own theme keys here, units included:
+		 * only the variables declared in the root set are built above.
+		 *
+		 * @since 2.0.6
+		 *
+		 * @param array $vars          CSS variables, name without the `--wpforms-` prefix => value.
+		 * @param array $attr          Theme settings the variables are built from.
+		 * @param bool  $skip_defaults Whether variables equal to the root default were left out.
+		 */
+		return (array) apply_filters( 'wpforms_frontend_css_vars_get_customized_css_vars', array_merge( $vars, $size_css_vars ), $attr, $skip_defaults );
 	}
 
 	/**

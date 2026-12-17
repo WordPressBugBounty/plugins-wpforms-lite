@@ -2,6 +2,8 @@
 
 namespace WPForms\Integrations\AI;
 
+use WPForms\Integrations\LiteConnect\LiteConnect;
+
 /**
  * AI features related helper methods.
  *
@@ -261,5 +263,36 @@ class Helpers {
 		];
 
 		return array_keys( array_filter( $gateways, 'class_exists' ) );
+	}
+
+	/**
+	 * Get an AI button's classes, data and attributes behind core's Lite Connect gate.
+	 *
+	 * The button opens the enable modal while Lite Connect is off, and is inactive where it is not allowed.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $classes Button classes.
+	 * @param array $data    Button data attributes.
+	 * @param array $attrs   Button attributes.
+	 *
+	 * @return array Classes, data and attributes.
+	 */
+	public static function get_lite_connect_button_attributes( array $classes, array $data, array $attrs ): array {
+
+		if ( ! LiteConnect::is_allowed() ) {
+			array_push( $classes, 'wpforms-prevent-default', 'wpforms-inactive', 'wpforms-help-tooltip' );
+
+			$data['tooltip-position'] = 'top';
+			$attrs['title']           = esc_html__( 'WPForms AI is not available on local sites.', 'wpforms-lite' );
+
+			return [ $classes, $data, $attrs ];
+		}
+
+		if ( ! LiteConnect::is_enabled() ) {
+			array_push( $classes, 'enable-lite-connect-modal', 'wpforms-prevent-default' );
+		}
+
+		return [ $classes, $data, $attrs ];
 	}
 }

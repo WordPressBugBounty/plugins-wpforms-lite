@@ -2477,7 +2477,7 @@ abstract class WPForms_Field {
 				$value   = ! empty( $field['css'] ) ? esc_attr( $field['css'] ) : '';
 				$tooltip = esc_html__( 'Enter CSS class names for the form field container. Class names should be separated with spaces.', 'wpforms-lite' );
 
-				if ( $field['type'] !== 'pagebreak' ) {
+				if ( ! in_array( $field['type'], [ 'pagebreak', 'layout', 'repeater' ], true ) ) {
 					$toggle = '<a href="#" class="toggle-layout-selector-display toggle-unfoldable-cont"><i class="fa fa-th-large"></i><span>' . esc_html__( 'Show Layouts', 'wpforms-lite' ) . '</span></a>';
 				}
 

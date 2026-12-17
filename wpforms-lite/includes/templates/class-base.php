@@ -250,6 +250,13 @@ abstract class WPForms_Template {
 		 */
 		$this->data = (array) apply_filters( 'wpforms_templates_class_base_template_modify_data', $this->data );
 
+		$themes_editor = wpforms()->obj( 'themes_editor' );
+
+		// An exported Form Template carries the custom theme of the site it came from.
+		if ( $themes_editor ) {
+			$this->data = $themes_editor->adopt_imported_themes( $this->data );
+		}
+
 		$args['post_content'] = wpforms_encode( $this->data );
 
 		return $args;

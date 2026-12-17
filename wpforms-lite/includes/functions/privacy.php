@@ -86,10 +86,7 @@ function wpforms_get_ip(): string {
  */
 function wpforms_get_visitor_language(): string {
 
-	// A tag is a two or three letter language, an optional four-letter script and an
-	// optional region: letters like `BR`, or the UN M49 digits browsers send for `es-419`.
-	// Any further subtag still matches, so the tag is recognised, but is not captured.
-	$tag_pattern = '([a-z]{2,3})(?:-([a-z]{4}))?(?:-([a-z]{2}|\d{3}))?(?:-[a-z\d]{1,8})*';
+	$tag_pattern = wpforms_get_language_tag_pattern();
 
 	// Join the captured parts back into the tag that gets stored.
 	$to_tag = static function ( array $parts ): string {
@@ -133,6 +130,23 @@ function wpforms_get_visitor_language(): string {
 	$language = (string) apply_filters( 'wpforms_get_visitor_language', $language );
 
 	return preg_match( '/^' . $tag_pattern . '$/i', $language, $parts ) ? $to_tag( $parts ) : '';
+}
+
+/**
+ * Get the pattern a language tag such as `pt-BR` or `es-419` matches.
+ *
+ * A tag is a two or three letter language, an optional four-letter script and an optional
+ * region: letters like `BR`, or the UN M49 digits browsers send for `es-419`. Any further
+ * subtag still matches, so the tag is recognised, but is not captured.
+ *
+ * @since 2.0.6
+ *
+ * @return string Regular expression body with no delimiters or anchors, matched case-insensitively,
+ *                capturing the language, the script and the region.
+ */
+function wpforms_get_language_tag_pattern(): string {
+
+	return '([a-z]{2,3})(?:-([a-z]{4}))?(?:-([a-z]{2}|\d{3}))?(?:-[a-z\d]{1,8})*';
 }
 
 /**

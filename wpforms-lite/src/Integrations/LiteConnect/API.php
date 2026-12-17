@@ -149,6 +149,10 @@ class API {
 	protected function generate_site_key() {
 
 		if ( $this->is_max_generate_key_attempts_reached() ) {
+			// The setting can be turned on again without new attempts being granted. No key can arrive then,
+			// so it is turned off to keep the backup status truthful.
+			$this->disable_lite_connect();
+
 			return false;
 		}
 
@@ -544,11 +548,7 @@ class API {
 		$counter = get_option( self::GENERATE_KEY_ATTEMPT_COUNTER_OPTION, 0 );
 
 		if ( $counter >= self::MAX_GENERATE_KEY_ATTEMPTS - 1 ) {
-			// Disable Lite Connect.
-			$wpforms_settings                               = get_option( 'wpforms_settings', [] );
-			$wpforms_settings[ LiteConnect::SETTINGS_SLUG ] = 0;
-
-			update_option( 'wpforms_settings',  $wpforms_settings );
+			$this->disable_lite_connect();
 		}
 
 		// Store actual attempt counter value to the option.
@@ -568,5 +568,33 @@ class API {
 		// phpcs:enable WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
 
 		wp_cache_delete( self::GENERATE_KEY_ATTEMPT_COUNTER_OPTION, 'options' );
+	}
+
+	/**
+	 * Turn the Lite Connect setting off and bring back the connection failure notice.
+	 *
+	 * @since 2.0.6
+	 */
+	private function disable_lite_connect(): void {
+
+		$wpforms_settings = get_option( 'wpforms_settings', [] );
+		$wpforms_settings = is_array( $wpforms_settings ) ? $wpforms_settings : [];
+
+		if ( empty( $wpforms_settings[ LiteConnect::SETTINGS_SLUG ] ) ) {
+			return;
+		}
+
+		$wpforms_settings[ LiteConnect::SETTINGS_SLUG ] = 0;
+
+		update_option( 'wpforms_settings', $wpforms_settings );
+
+		$dismissed_notices = get_option( 'wpforms_admin_notices', [] );
+
+		// The connection failure notice may have been dismissed after an earlier failure. Show it again.
+		if ( is_array( $dismissed_notices ) && isset( $dismissed_notices['max_attempts'] ) ) {
+			unset( $dismissed_notices['max_attempts'] );
+
+			update_option( 'wpforms_admin_notices', $dismissed_notices, true );
+		}
 	}
 }

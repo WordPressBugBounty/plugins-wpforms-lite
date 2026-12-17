@@ -314,6 +314,28 @@ class Integration extends API {
 	}
 
 	/**
+	 * Whether the site is connected to the backup server, i.e. its site key has been saved.
+	 *
+	 * The Lite Connect setting only records the opt-in. The key arrives later in a callback request,
+	 * which can fail, so entries are backed up only when this is true.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return bool
+	 */
+	public static function is_connected(): bool {
+
+		// A site key defined in the wp-config.php file is used as is.
+		if ( defined( 'WPFORMS_DEBUG_LITE_CONNECT' ) && is_array( WPFORMS_DEBUG_LITE_CONNECT ) && ! empty( WPFORMS_DEBUG_LITE_CONNECT['key'] ) ) {
+			return true;
+		}
+
+		$site = wpforms_setting( 'site', false, self::get_option_name() );
+
+		return ! empty( $site['key'] );
+	}
+
+	/**
 	 * Get the Lite Connect enabled since timestamp.
 	 *
 	 * @since 1.7.4

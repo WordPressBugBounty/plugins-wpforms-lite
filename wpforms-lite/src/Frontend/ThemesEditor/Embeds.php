@@ -23,6 +23,13 @@ class Embeds {
 	const ERROR_NOT_FOUND = 'not_found';
 
 	/**
+	 * Prefix of the empty style handle that marks an embed in the asset queue.
+	 *
+	 * @since 2.0.6
+	 */
+	const MARKER_HANDLE_PREFIX = 'wpforms-themes-editor-embed-';
+
+	/**
 	 * Editor.
 	 *
 	 * @since 2.0.5
@@ -41,6 +48,15 @@ class Embeds {
 	 * @var array Key => [ 'form_data' => array, 'context' => array ].
 	 */
 	private $embeds = [];
+
+	/**
+	 * Marker style handles keyed by embed key.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @var array Key => handle.
+	 */
+	private $markers = [];
 
 	/**
 	 * Constructor.
@@ -71,7 +87,7 @@ class Embeds {
 		$context       = $embed_context instanceof EmbedContext ? $embed_context->current() : [];
 		$key           = (string) ( $context['key'] ?? $form_id );
 
-		if ( ! $form_id || isset( $this->embeds[ $key ] ) ) {
+		if ( ! $form_id || $this->is_collected( $key ) ) {
 			return;
 		}
 
@@ -84,19 +100,103 @@ class Embeds {
 			return;
 		}
 
+		// An embed dropped with an emptied block moves to where the form renders again.
+		unset( $this->embeds[ $key ] );
+
 		$this->embeds[ $key ] = [
 			'form_data' => $form_data,
 			'context'   => $context,
 		];
 
+		$this->enqueue_marker( $key );
 		$this->editor->enqueue_assets();
 
+		// Core runs `wp_enqueue_media()` once per request, so it waits for `wp_footer`, outside any block render.
+		if ( did_action( 'wp_footer' ) ) {
+			$this->enqueue_media();
+		}
+	}
+
+	/**
+	 * Enqueue the media modal when an embed on the page can pick a background image.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return void
+	 */
+	public function enqueue_media(): void {
+
+		$embeds = $this->all();
 		$schema = wpforms()->obj( 'themes_schema' );
 
 		// The media modal is heavy: only for users who can pick a background image here.
-		if ( $schema instanceof Schema && current_user_can( 'upload_files' ) && $schema->can_edit( 'backgroundUrl', $this->editor->get_context( $form_data ) ) ) {
-			wp_enqueue_media();
+		if ( empty( $embeds ) || ! $schema instanceof Schema || ! current_user_can( 'upload_files' ) ) {
+			return;
 		}
+
+		foreach ( $embeds as $embed ) {
+			if ( $schema->can_edit( 'backgroundUrl', $this->editor->get_context( $embed['form_data'] ) ) ) {
+				wp_enqueue_media();
+
+				return;
+			}
+		}
+	}
+
+	/**
+	 * Enqueue the empty style that marks an embed in the asset queue.
+	 *
+	 * WP 6.9+ dequeues it with the other assets of a block that renders empty,
+	 * which tells that the form is not on the page.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $key Embed key.
+	 *
+	 * @return void
+	 */
+	private function enqueue_marker( string $key ): void {
+
+		// Older versions never dequeue a block's assets, so every embed stays on the page.
+		if ( ! is_wp_version_compatible( '6.9' ) ) {
+			return;
+		}
+
+		if ( ! isset( $this->markers[ $key ] ) ) {
+			$this->markers[ $key ] = self::MARKER_HANDLE_PREFIX . ( count( $this->markers ) + 1 );
+
+			wp_register_style( $this->markers[ $key ], false, [], WPFORMS_VERSION );
+		}
+
+		wp_enqueue_style( $this->markers[ $key ] );
+	}
+
+	/**
+	 * Whether an embed is on the page: its marker, if any, is still enqueued.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $key Embed key.
+	 *
+	 * @return bool
+	 */
+	private function is_on_page( string $key ): bool {
+
+		return ! isset( $this->markers[ $key ] ) || wp_style_is( $this->markers[ $key ], 'enqueued' );
+	}
+
+	/**
+	 * Whether an embed is collected and still on the page.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $key Embed key.
+	 *
+	 * @return bool
+	 */
+	private function is_collected( string $key ): bool {
+
+		return isset( $this->embeds[ $key ] ) && $this->is_on_page( $key );
 	}
 
 	/**
@@ -145,15 +245,22 @@ class Embeds {
 	}
 
 	/**
-	 * Get the collected embeds.
+	 * Get the collected embeds still on the page.
 	 *
 	 * @since 2.0.5
+	 * @since 2.0.6 Skips the embeds dropped with a block that rendered empty.
 	 *
 	 * @return array Embed key => [ 'form_data', 'context' ], in render order.
 	 */
 	public function all(): array {
 
-		return $this->embeds;
+		return array_filter(
+			$this->embeds,
+			function ( $key ) {
+				return $this->is_on_page( (string) $key );
+			},
+			ARRAY_FILTER_USE_KEY
+		);
 	}
 
 	/**
@@ -167,7 +274,7 @@ class Embeds {
 
 		$forms = [];
 
-		foreach ( $this->embeds as $embed ) {
+		foreach ( $this->all() as $embed ) {
 			$form_id = (int) ( $embed['form_data']['id'] ?? 0 );
 
 			$forms[ $form_id ] = $forms[ $form_id ] ?? $embed['form_data'];

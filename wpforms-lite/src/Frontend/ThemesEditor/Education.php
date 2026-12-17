@@ -35,6 +35,18 @@ class Education {
 	}
 
 	/**
+	 * Get the script handles `enqueue()` enqueues.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @return array
+	 */
+	public function get_script_handles(): array {
+
+		return [ 'wpforms-admin-education-core' ];
+	}
+
+	/**
 	 * Enqueue the education script and its strings.
 	 *
 	 * @since 2.0.5

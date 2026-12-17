@@ -62,18 +62,18 @@ class Connect {
 	private const LOCK_SIGNUP_TRANSIENT_NAME = 'wpforms_paypal_commerce_lock_signup_link_';
 
 	/**
-	 * Lock Connect option name.
+	 * Seed for the connect lock name, hashed into a MySQL named lock held while a connection attempt runs.
 	 *
-	 * @since 1.10.0
+	 * @since 2.0.6
 	 */
-	private const LOCK_CONNECT_OPTION_NAME = 'wpforms_paypal_commerce_lock_connect_';
+	private const LOCK_CONNECT_NAME = 'wpforms_ppc_lock_connect_';
 
 	/**
-	 * Unlock Connect transient name.
+	 * Seconds a duplicate connect return waits for the running attempt to finish.
 	 *
-	 * @since 1.10.0
+	 * @since 2.0.6
 	 */
-	private const UNLOCK_CONNECT_TRANSIENT_NAME = 'wpforms_paypal_commerce_unlock_connect_';
+	private const LOCK_CONNECT_WAIT = 5;
 
 	/**
 	 * Secret Signup transient name.
@@ -238,15 +238,27 @@ class Connect {
 			);
 		}
 
+		global $wpdb;
+
+		// GET_LOCK names are shared by every database on the MySQL server and capped at 64 characters,
+		// so the database name and prefix keep sites apart and the hash keeps the name short.
+		$lock_name = 'wpforms_ppc_' . md5( DB_NAME . $wpdb->prefix . self::LOCK_CONNECT_NAME . $mode );
+
+		// MySQL releases the lock when the connection closes, so a dead attempt cannot leave it behind.
+		$lock = $this->get_connect_lock( $lock_name, 0 );
+
 		// If already processing, let the first request finish.
-		if ( ! add_option( self::LOCK_CONNECT_OPTION_NAME . $mode, time() ) ) {
-			$start = microtime( true );
-			// Wait up to 5 seconds for the first request to completion.
-			while ( microtime( true ) - $start < 5 ) {
-				if ( Transient::get( self::UNLOCK_CONNECT_TRANSIENT_NAME . $mode ) ) {
-					break;
-				}
-				usleep( 200000 ); // 200 ms
+		if ( $lock === '0' ) {
+			Helpers::log_errors(
+				'PayPal Connect return skipped, another attempt is in progress.',
+				'',
+				[ 'mode' => $mode ],
+				'log'
+			);
+
+			// The lock frees up when the first request finishes, so the redirect shows its result.
+			if ( $this->get_connect_lock( $lock_name, self::LOCK_CONNECT_WAIT ) === '1' ) {
+				$this->release_connect_lock( $lock_name );
 			}
 
 			wp_safe_redirect( $settings_page );
@@ -294,11 +306,47 @@ class Connect {
 				$e->getMessage()
 			);
 		} finally {
-			delete_option( self::LOCK_CONNECT_OPTION_NAME . $mode );
-			Transient::set( self::UNLOCK_CONNECT_TRANSIENT_NAME . $mode, 1, 10 );
+			// A null lock means the database has no GET_LOCK, so the attempt ran unlocked.
+			if ( $lock === '1' ) {
+				$this->release_connect_lock( $lock_name );
+			}
+
 			wp_safe_redirect( $settings_page );
 			exit;
 		}
+	}
+
+	/**
+	 * Take the connect lock, waiting up to the given number of seconds for it.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $lock_name Lock name.
+	 * @param int    $timeout   Seconds to wait.
+	 *
+	 * @return string|null '1' when taken, '0' on timeout, null when the database has no GET_LOCK.
+	 */
+	private function get_connect_lock( string $lock_name, int $timeout ): ?string {
+
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', $lock_name, $timeout ) );
+	}
+
+	/**
+	 * Release the connect lock.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $lock_name Lock name.
+	 */
+	private function release_connect_lock( string $lock_name ): void {
+
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock_name ) );
 	}
 
 	/**

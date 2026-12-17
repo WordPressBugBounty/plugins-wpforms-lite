@@ -13,6 +13,13 @@ use WPForms\Helpers\Templates;
 class Styler {
 
 	/**
+	 * Longest line RFC 5322 allows, PHPMailer switches the body to quoted-printable above it.
+	 *
+	 * @since 2.0.6
+	 */
+	private const MAX_LINE_LENGTH = 998;
+
+	/**
 	 * Email message with no styles.
 	 *
 	 * @since 1.5.4
@@ -110,12 +117,43 @@ class Styler {
 	 */
 	public function process_markup() {
 
-		$this->styled_email = ( new CssToInlineStyles() )->convert( $this->email, $this->get_styles() );
+		$this->styled_email = $this->break_long_lines( ( new CssToInlineStyles() )->convert( $this->email, $this->get_styles() ) );
 
-		$queries = '<style type="text/css">' . $this->get_styles( 'queries' ) . "</style>\n</head>";
+		// Minified CSS is one line, and a line over 998 characters makes PHPMailer switch the body to quoted-printable.
+		$queries = '<style type="text/css">' . str_replace( '}', "}\n", $this->get_styles( 'queries' ) ) . "</style>\n</head>";
 
 		// Inject media queries, CssToInlineStyles strips them.
 		$this->styled_email = \str_replace( '</head>', $queries, $this->styled_email );
+	}
+
+	/**
+	 * Break the lines over the RFC 5322 limit inside start tags: around inline style attributes and in line breaks.
+	 *
+	 * A field value shares one line with the inline styles of its cell, and with those of a link in it.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param string $html Email markup with inline styles.
+	 *
+	 * @return string
+	 */
+	private function break_long_lines( string $html ): string {
+
+		$lines = explode( "\n", $html );
+
+		foreach ( $lines as $index => $line ) {
+			if ( strlen( $line ) <= self::MAX_LINE_LENGTH ) {
+				continue;
+			}
+
+			// A line break inside a start tag is whitespace HTML never renders, in <pre> too.
+			$broken = preg_replace( '/(<[a-z][^<>]*?)\s+style="/i', "\$1\nstyle=\"", $line ) ?? $line;
+			$broken = preg_replace( '/(style="[^"]*")>/i', "\$1\n>", $broken ) ?? $broken;
+
+			$lines[ $index ] = str_replace( '<br>', "<br\n>", $broken );
+		}
+
+		return implode( "\n", $lines );
 	}
 
 	/**

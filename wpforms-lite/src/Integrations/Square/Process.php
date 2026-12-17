@@ -812,10 +812,12 @@ class Process {
 	 * Display form errors.
 	 *
 	 * @since 1.9.5
+	 * @since 2.0.6 Added the `$is_payment_failure` parameter.
 	 *
-	 * @param array $errors Errors to display.
+	 * @param array $errors             Errors to display.
+	 * @param bool  $is_payment_failure Whether the payment itself failed, not a check before it.
 	 */
-	private function display_errors( array $errors = [] ) {
+	private function display_errors( array $errors = [], bool $is_payment_failure = false ) {
 
 		if ( ! $errors ) {
 			$errors = $this->errors;
@@ -833,9 +835,18 @@ class Process {
 			return;
 		}
 
-		if ( ! empty( $this->form_data['fields'][ $this->cc_field['id'] ]['required'] ) ) {
-			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = implode( '<br>', $errors );
+		if ( empty( $this->form_data['fields'][ $this->cc_field['id'] ]['required'] ) ) {
+			return;
 		}
+
+		// A check that stops the payment before it is taken, such as the amount, is fixed outside the payment field.
+		if ( ! $is_payment_failure ) {
+			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = implode( '<br>', $errors );
+
+			return;
+		}
+
+		wpforms()->obj( 'process' )->set_field_footer_error( $this->form_id, implode( '<br>', $errors ), (int) $this->cc_field['id'] );
 	}
 
 	/**
@@ -853,7 +864,7 @@ class Process {
 			return;
 		}
 
-		$this->display_errors( $errors );
+		$this->display_errors( $errors, true );
 
 		if ( $type === 'subscription' ) {
 			$title = esc_html__( 'Square subscription payment stopped', 'wpforms-lite' );

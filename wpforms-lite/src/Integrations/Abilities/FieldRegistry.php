@@ -103,6 +103,15 @@ class FieldRegistry {
 				],
 				'sanitize' => 'absint',
 			],
+			'min_size'        => [
+				// Per-file minimum size in megabytes, fractions allowed (`0.5` is 512 KB). Leave it
+				// empty for no minimum, so files of any size up to `max_size` are accepted.
+				'schema'   => [
+					'type'    => 'number',
+					'minimum' => 0.01,
+				],
+				'sanitize' => 'floatval',
+			],
 			'max_file_number' => [
 				// Maximum number of files a user can upload through the field. Applies only to
 				// the modern (multi-file) uploader; the classic style is single-file.
@@ -226,6 +235,7 @@ class FieldRegistry {
 					'size',
 					'label_hide',
 					'extensions',
+					'min_size',
 					'max_size',
 					'max_file_number',
 					'media_library',

@@ -750,7 +750,7 @@ function wpforms_get_icon_svg( string $icon, string $style, int $size ): string 
 	$allowed_dir     = wp_normalize_path( (string) realpath( $cache_base_path . '/svgs' ) );
 
 	// Verify the file is within the allowed directory.
-	if ( strpos( $filename, $allowed_dir ) !== 0 ) {
+	if ( $allowed_dir === '' || strpos( $filename, $allowed_dir ) !== 0 ) {
 		return '';
 	}
 

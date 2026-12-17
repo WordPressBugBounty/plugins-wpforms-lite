@@ -235,7 +235,8 @@ class Page implements ExportViewsInterface {
 			return [];
 		}
 
-		$export = [];
+		$export        = [];
+		$themes_editor = wpforms()->obj( 'themes_editor' );
 
 		foreach ( array_unique( array_filter( $form_ids ) ) as $form_id ) {
 			// Only published forms may be exported: the form handler alone would also return templates and trashed forms.
@@ -248,6 +249,11 @@ class Page implements ExportViewsInterface {
 
 			if ( empty( $form_data ) ) {
 				continue;
+			}
+
+			// A custom theme slot can hold stale values: the render reads the live theme, so the export must too.
+			if ( $themes_editor ) {
+				$form_data = $themes_editor->export_themes( $form_data );
 			}
 
 			$export[] = $form_data;

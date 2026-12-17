@@ -5,6 +5,7 @@ namespace WPForms\Forms;
 use WPForms\Helpers\PluginSilentUpgrader;
 use WPForms_Builder;
 use WP_Ajax_Upgrader_Skin;
+use WP_Error;
 
 /**
  * Icon Choices functionality.
@@ -212,7 +213,15 @@ class IconChoices {
 
 		$form_data = WPForms_Builder::instance()->form_data;
 
-		return wpforms_has_field_setting( 'choices_icons', $form_data, false );
+		/**
+		 * Filters whether a field in the form needs the icon library.
+		 *
+		 * @since 2.0.6
+		 *
+		 * @param bool        $is_active Whether Icon Choices mode is active on any of the fields.
+		 * @param array|false $form_data Form data.
+		 */
+		return (bool) apply_filters( 'wpforms_forms_icon_choices_is_active', wpforms_has_field_setting( 'choices_icons', $form_data, false ), $form_data );
 	}
 
 	/**
@@ -230,7 +239,13 @@ class IconChoices {
 			wp_send_json_error();
 		}
 
-		$this->run_install( $this->cache_base_path );
+		$result = $this->run_install( $this->cache_base_path );
+
+		// The error data can hold server paths, so only the message goes to the browser; the log keeps the rest.
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( esc_html( wp_strip_all_tags( $result->get_error_message() ) ) );
+		}
+
 		$this->is_installed = true;
 
 		wp_send_json_success();
@@ -240,8 +255,11 @@ class IconChoices {
 	 * Run Install Font Awesome library from our server.
 	 *
 	 * @since 1.8.3
+	 * @since 2.0.6 Returns the install result and replaces a damaged library.
 	 *
 	 * @param string $destination Destination path.
+	 *
+	 * @return array|WP_Error Install result, or WP_Error on failure.
 	 */
 	public function run_install( $destination ) { // phpcs:ignore WPForms.PHP.HooksMethod.InvalidPlaceForAddingHooks
 
@@ -252,17 +270,39 @@ class IconChoices {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
-		// Create the Upgrader with our custom skin that reports errors as WP JSON.
+		// The skin only collects errors; the caller decides how to report them.
 		$installer = new PluginSilentUpgrader( new WP_Ajax_Upgrader_Skin() );
 
-		// The installer skin reports any errors via wp_send_json_error() with generic error messages.
 		$installer->init();
-		$installer->run(
+
+		// A library without its icons file counts as damaged, so its leftovers are replaced.
+		$result = $installer->run(
 			[
-				'package'     => self::FONT_AWESOME_URL,
-				'destination' => $destination,
+				'package'           => self::FONT_AWESOME_URL,
+				'destination'       => $destination,
+				'clear_destination' => true,
 			]
 		);
+
+		// The upgrader returns false when it cannot connect to the filesystem.
+		if ( ! $result ) {
+			$result = new WP_Error( 'fs_unavailable', $installer->strings['fs_unavailable'] );
+		}
+
+		if ( is_wp_error( $result ) ) {
+			wpforms_log(
+				'Icon Choices: the icon library could not be installed.',
+				[
+					'destination' => $destination,
+					'code'        => $result->get_error_code(),
+					'message'     => $result->get_error_message(),
+					'data'        => $result->get_error_data(),
+				],
+				[ 'type' => [ 'error' ] ]
+			);
+		}
+
+		return $result;
 	}
 
 	/**

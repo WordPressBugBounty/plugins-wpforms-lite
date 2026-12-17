@@ -111,6 +111,7 @@ class IconChoicesFontAwesomeUpgradeTask extends Task {
 	 * Upgrade.
 	 *
 	 * @since 1.8.3
+	 * @since 2.0.6 Keep the existing library when the install fails.
 	 */
 	public function upgrade() {
 
@@ -133,9 +134,10 @@ class IconChoicesFontAwesomeUpgradeTask extends Task {
 		global $wp_filesystem;
 
 		$wp_filesystem->rmdir( $tmp_base_path, true );
-		wpforms()->obj( 'icon_choices' )->run_install( $tmp_base_path );
+		$result = wpforms()->obj( 'icon_choices' )->run_install( $tmp_base_path );
 
-		if ( is_dir( $tmp_base_path ) ) {
+		// A failed copy can leave a partial temporary directory behind, so the directory alone proves nothing.
+		if ( ! is_wp_error( $result ) && is_dir( $tmp_base_path ) ) {
 			// Remove old cache.
 			$this->log( 'Font Awesome Upgrade: Removing existing instance of the library.' );
 			$wp_filesystem->rmdir( $cache_base_path, true );

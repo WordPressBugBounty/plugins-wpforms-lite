@@ -2,8 +2,8 @@
 Contributors: wpforms, smub
 Tags: contact form, contact form plugin, forms, form builder, custom form
 Requires at least: 5.5
-Tested up to: 7.1
-Stable tag: 2.0.5.3
+Tested up to: 7.2
+Stable tag: 2.0.6
 Requires PHP: 7.2
 License: GNU General Public License v2.0 or later
 
@@ -392,6 +392,28 @@ Thank you,
 Syed Balkhi
 
 == Changelog ==
+= 2.0.6 =
+- Added: A notification email that fails to send is now recorded in WPForms > Tools > Logs with the mailer error.
+- Changed: The hidden CAPTCHA field on forms now has a label for screen readers and is skipped when tabbing through the form.
+- Fixed: The Form Builder could get stuck on the loading screen when the WPForms AI chat scripts were blocked or failed to load.
+- Fixed: Some mail servers rejected notification and Email Summary emails with lines longer than 998 characters.
+- Fixed: The Google Pay button in the PayPal Commerce field could be displayed with square corners instead of the selected button shape.
+- Fixed: An interrupted PayPal Commerce connection attempt blocked every later connection attempt in the same mode.
+- Fixed: A JavaScript error appeared in the browser console each time an OptinMonster campaign loaded on a page without the Google reCAPTCHA script.
+- Fixed: The Border Style of a form theme was not applied to Icon Choices and Image Choices in Checkboxes and Multiple Choice fields.
+- Fixed: A form with Google reCAPTCHA v3 reloaded the page with an error when the Google reCAPTCHA script was blocked or failed to load.
+- Fixed: The front-end Form Themes editor appeared unstyled below the site footer for administrators when a form was inside a block that displayed nothing.
+- Fixed: A form imported from another site or created from an exported form template could use a different custom theme already on the site instead of its own.
+- Fixed: A failed icon library installation in the Form Builder was reported as successful instead of showing the reason for the failure.
+- Fixed: Forms added to the page after it loaded could show the hidden anti-spam field or cause a JavaScript error.
+- Fixed: On WordPress 5.5, the Form Builder ignored most keyboard keys for moving between fields and using the field toolbar, and Enter and Escape did nothing while editing a Smart Tag in a field.
+- Fixed: Google reCAPTCHA v2 Invisible displayed a checkbox with an "Invalid key type" error in forms inside an OptinMonster campaign.
+- Fixed: PayPal Commerce: on a page with several payment forms, one form's card validation state could be applied to another form.
+- Fixed: Some WordPress themes changed the spacing, font weight and capitalization in the front-end Form Themes editor.
+- Fixed: The Setup Wizard Welcome screen on a local or private site said the wizard was temporarily unavailable instead of explaining that it cannot reach the site.
+- Fixed: The Set Up My Forms button on the Setup Wizard Welcome screen moved off center when an error message appeared.
+- Fixed: Notices from the libraries bundled with WPForms were added to the debug log when they came from a background task.
+
 = 2.0.5.3 =
 - Added: Requests to unknown WPForms REST API routes now return an error message that points to the Abilities API and its list of available abilities.
 - Changed: Form write abilities in the Abilities API are now enabled by default and can be turned off under WPForms > Tools > AI MCP.
@@ -586,5 +608,44 @@ Syed Balkhi
 - Fixed: The Weekly Email Summary email content was displayed right-aligned instead of centered in the web version of Gmail.
 - Fixed: The Themes panel in the Form Builder Settings did not re-open when its menu item was clicked again after navigating away and back.
 - Fixed: A PHP warning was logged when restoring a trashed form on PHP 8.3 and higher.
+
+= 1.10.2.1 =
+- Added: AI MCP settings section in the Form Builder with the MCP write-access toggle.
+- Fixed: Forms scrolled back to the first text input when adjusting a Number Slider in Chrome on Android.
+- Fixed: Email notification header sanitization was improved for better security.
+
+= 1.10.2 =
+- Added: The Abilities API now supports creating new forms, editing existing form fields, and editing form settings.
+- Changed: Stripe subscriptions that finish all configured billing cycles are now marked as Completed.
+- Fixed: Delete icon overlapped form name in the Bulk Edit Tags field during bulk edits.
+- Fixed: Custom CSS configured in the Form Builder was not applied when the form was embedded via the Gutenberg block.
+- Fixed: An AbortError: Transition was skipped console error appeared in the Form Builder on WordPress 7.0.
+- Fixed: PayPal Credit payment status was not being synchronized in WPForms > Payments.
+- Fixed: The Query String Variable smart tag key was unexpectedly reset when the Email field default value was cleared and re-configured in the Form Builder.
+- Fixed: Stripe block-editor CSS and JS assets no longer load unconditionally on every Block Editor screen. They now load only when the `wpforms/form-selector` block is present.
+- Fixed: The `wpforms_emails_send_email_data` filter silently discarded any changes to the headers key before sending the email.
+- Fixed: PHP fatal error when submitting a form with the {page_url} smart tag if the page_url POST field was sent as an array.
+- Fixed: An invalid notice about Fastlane and alternative payment methods appeared in Stripe and Square subscription payment settings in the Form Builder.
+
+= 1.10.1.1 =
+- Added: Inline Connect buttons in the Form Builder Payments panel, allowing users to connect their payment accounts without leaving the form editor.
+- Changed: The Payments page has a refreshed design when no payments have been received yet.
+- Fixed: Fatal error on form submission when the PayPal Commerce account was disconnected while the form still had the PayPal Commerce payment enabled.
+
+= 1.10.1 =
+- Added: Secret key fields in the admin settings are now masked for improved privacy.
+- Added: Smart Form Editing allows modifying existing forms using natural language through an AI chat interface directly inside the form builder.
+- Changed: Updated `symfony/polyfill-mbstring` library to v1.37.0.
+- Changed: Updated `symfony/polyfill-iconv` library to v1.37.0.
+- Changed: Updated DOMPurify library to v3.4.1.
+- Fixed: The wrong PayPal Commerce connection status was displayed in certain cases.
+- Fixed: Form Builder was stuck loading when third-party plugins prevented WordPress footer scripts from rendering.
+- Fixed: Settings input values were saved with a trailing space, which could cause unexpected behavior.
+- Fixed: Smart tag parsing returned an invalid value when no smart tags were present in the content.
+- Fixed: Form Builder was not loading on sites with inconsistent URL configurations (e.g., www vs non-www mismatch or root-relative URL plugins).
+- Fixed: PHP fatal errors could occur in some cases on PHP 8.0+.
+- Fixed: The Allow/Deny list settings were being cleared when a form had more than one Email field.
+- Fixed: Outdated image asset paths were causing 404 errors on sites using the Divi theme.
+- Fixed: An incorrect error message was shown when the daily AI request limit was reached, referring to form generation instead of AI usage.
 
 [See changelog for all versions](https://wpforms.com/docs/how-to-view-recent-changes-to-the-wpforms-plugin-changelog/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin).

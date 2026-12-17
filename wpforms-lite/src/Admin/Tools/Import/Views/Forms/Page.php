@@ -388,7 +388,12 @@ class Page implements ImportViewsInterface {
 				return false;
 			}
 
-			$form['id'] = $new_id;
+			$form['id']    = $new_id;
+			$themes_editor = wpforms()->obj( 'themes_editor' );
+
+			if ( $themes_editor ) {
+				$form = $themes_editor->adopt_imported_themes( $form );
+			}
 
 			if ( ! $this->update_form( $form ) ) {
 				return false;

@@ -231,7 +231,7 @@ class Page {
 			$captcha_preview         = sprintf(
 				'<div class="wpforms-captcha-container" style="pointer-events:none!important;cursor:default!important;">
 					<div %s></div>
-					<input type="text" name="wpforms-captcha-hidden" class="wpforms-recaptcha-hidden" style="position:absolute!important;clip:rect(0,0,0,0)!important;height:1px!important;width:1px!important;border:0!important;overflow:hidden!important;padding:0!important;margin:0!important;">
+					<input type="text" name="wpforms-captcha-hidden" class="wpforms-recaptcha-hidden" style="position:absolute!important;clip:rect(0,0,0,0)!important;height:1px!important;width:1px!important;border:0!important;overflow:hidden!important;padding:0!important;margin:0!important;" aria-hidden="true" tabindex="-1">
 				</div>',
 				wpforms_html_attributes( '', [ 'wpforms-captcha', 'wpforms-captcha-' . $this->settings['provider'] ], $data )
 			);

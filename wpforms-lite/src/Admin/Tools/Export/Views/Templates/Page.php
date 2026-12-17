@@ -248,7 +248,13 @@ class Page implements ExportViewsInterface {
 			return;
 		}
 
-		$form_data = $form_obj->get( $form_id, [ 'content_only' => true ] );
+		$form_data     = $form_obj->get( $form_id, [ 'content_only' => true ] );
+		$themes_editor = wpforms()->obj( 'themes_editor' );
+
+		// A custom theme slot can hold stale values: the render reads the live theme, so the export must too.
+		if ( $themes_editor && is_array( $form_data ) ) {
+			$form_data = $themes_editor->export_themes( $form_data );
+		}
 
 		// Define basic data with strict validation.
 		$name = sanitize_text_field( $form_data['settings']['form_title'] ?? '' );
